@@ -23,7 +23,7 @@ button{font-family:inherit;cursor:pointer}
 .lvlbar i{display:block;height:100%;background:linear-gradient(90deg,var(--y),#ff9600);border-radius:8px;transition:width .6s}
 .home{padding:6px 16px 40px}
 .unit{margin:18px 0 6px;padding:14px;border-radius:18px;color:#fff;background:var(--g);box-shadow:0 5px 0 var(--gd)}
-.unit.u2{background:var(--b);box-shadow:0 5px 0 var(--bd)}.unit.u3{background:var(--p);box-shadow:0 5px 0 #8446c4}
+.unit.u2{background:var(--b);box-shadow:0 5px 0 var(--bd)}.unit.u3{background:var(--p);box-shadow:0 5px 0 #8446c4}.unit.u4{background:#ff9600;box-shadow:0 5px 0 #cc7800}
 .unit h2{margin:0 0 4px;font-size:19px}.unit p{margin:0;font-size:14px;opacity:.95}
 .path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0}
 .node{width:84px;height:84px;border-radius:50%;border:none;font-size:34px;color:#fff;background:var(--g);box-shadow:0 7px 0 var(--gd);position:relative}
@@ -208,6 +208,39 @@ UNITS.push({id:'u3',cls:'u3',title:'الوحدة 3: قوايم، دوال ومش
   Q('while بتشتغل لحد إمتى؟',['لحد ما الشرط يبقى غلط','مرة واحدة','5 مرات','للأبد دايما'],0)
  ]}
 ]});
+UNITS.push({id:'u4',cls:'u4',title:'الوحدة 4: نصوص وقواميس وألعاب',sub:'مشاريع حقيقية',lessons:[
+ {id:'l10',icon:'🔤',title:'النصوص (Strings)',steps:[
+  {t:'teach',e:'🔤',h:'النص ليه أدوات',p:['النص ممكن نغيّره بأدوات جاهزة: <code>.upper()</code> بتكبّر الحروف، و<code>.lower()</code> بتصغّرها، و<code>len()</code> بتعدّ الحروف.'],code:'name = "ali"\nprint(name.upper())\nprint(len(name))'},
+  Q('إيه ناتج الكود؟',['ALI','ali','3','Ali'],0,'name = "ali"\nprint(name.upper())'),
+  {t:'blank',q:'كمّل عشان تعدّ حروف الكلمة',code:'word = "python"\nprint(___(word))',opts:['len','count','size'],a:0},
+  {t:'run',q:'اكتب اسمك في متغير name، واطبعه بحروف كبيرة، واطبع عدد حروفه',starter:'name = "omar"\n',hint:'print(name.upper())\nprint(len(name))',sol:'name="omar"\nprint(name.upper())\nprint(len(name))',inp:[],check:(c,o)=>/upper\(\)/.test(c)&&/len\(/.test(c)&&o.includes('OMAR')&&o.includes('4')}
+ ]},
+ {id:'l11',icon:'📖',title:'القاموس (Dictionary)',steps:[
+  {t:'teach',e:'📖',h:'القاموس: كلمة ومعناها',p:['القاموس بيربط <b>مفتاح</b> بـ <b>قيمة</b>، زي اسم وعمر. بنكتبه بين <code>{ }</code> وبنجيب القيمة بالمفتاح.'],code:'ages = {"Ali": 12, "Sara": 10}\nprint(ages["Sara"])\nages["Omar"] = 8'},
+  Q('إيه ناتج الكود؟',['10','Sara','12','Error'],0,'ages = {"Ali": 12, "Sara": 10}\nprint(ages["Sara"])'),
+  {t:'blank',q:'كمّل عشان تضيف مفتاح جديد',code:'ages = {"Ali": 12}\nages["Omar"] ___ 8',opts:['=','==','+'],a:0},
+  {t:'run',q:'اعمل قاموس fruits فيه apple بسعر 5 وbanana بسعر 3، واطبع سعر banana',starter:'fruits = {}\n',hint:'fruits = {"apple": 5, "banana": 3}\nprint(fruits["banana"])',sol:'fruits={"apple":5,"banana":3}\nprint(fruits["banana"])',inp:[],check:(c,o)=>/\{/.test(c)&&/banana/.test(c)&&o.trim()==='3'}
+ ]},
+ {id:'l12',icon:'✊',title:'لعبة حجر ورقة مقص',steps:[
+  {t:'teach',e:'✊',h:'العب ضد الكمبيوتر',p:['<code>random.choice(list)</code> بتختار عنصر عشوائي من قايمة. هنخلي الكمبيوتر يختار، وانت تكتب اختيارك، ونقارن.'],code:'import random\nchoices = ["rock", "paper", "scissors"]\ncomputer = random.choice(choices)\nprint(computer)'},
+  Q('وظيفة random.choice؟',['تختار عنصر عشوائي من قايمة','ترتب القايمة','تعدّ العناصر','تمسح عنصر'],0),
+  {t:'run',q:'خلّي الكمبيوتر يختار من القايمة، واطبع: Computer chose ثم اختياره',starter:'import random\nchoices = ["rock", "paper", "scissors"]\n',hint:'computer = random.choice(choices)\nprint("Computer chose", computer)',sol:'import random\nchoices=["rock","paper","scissors"]\ncomputer=random.choice(choices)\nprint("Computer chose", computer)',inp:[],check:(c,o)=>/random\.choice/.test(c)&&/Computer chose (rock|paper|scissors)/.test(o)},
+  {t:'run',q:'مشروع كامل: اسأل اللاعب، قارن، واطبع Draw لو متساويين أو You win أو You lose',starter:'import random\nchoices = ["rock", "paper", "scissors"]\ncomputer = random.choice(choices)\nplayer = input("rock, paper or scissors? ")\nprint("Computer chose", computer)\nif player == computer:\n    print("Draw")\n',hint:'elif (player == "rock" and computer == "scissors") or (player == "paper" and computer == "rock") or (player == "scissors" and computer == "paper"):\n    print("You win")\nelse:\n    print("You lose")',sol:'import random\nchoices=["rock","paper","scissors"]\ncomputer=random.choice(choices)\nplayer=input("rock, paper or scissors? ")\nprint("Computer chose", computer)\nif player==computer:\n    print("Draw")\nelif (player=="rock" and computer=="scissors") or (player=="paper" and computer=="rock") or (player=="scissors" and computer=="paper"):\n    print("You win")\nelse:\n    print("You lose")',inp:['rock'],check:(c,o)=>/input/.test(c)&&/Draw/.test(c)&&/You win/.test(c)&&/You lose/.test(c)&&/(Draw|You win|You lose)/.test(o)}
+ ]},
+ {id:'l13',icon:'🧠',title:'المشروع النهائي: لعبة كويز',steps:[
+  {t:'teach',e:'🧠',h:'لعبة أسئلة بنقط',p:['هنجمع كل اللي اتعلمناه: قاموس للأسئلة، حلقة <code>for</code>، <code>input</code>، <code>if</code> ومتغير للنقط.'],code:'quiz = {"2 + 2": "4", "Capital of Egypt": "Cairo"}\nscore = 0\nfor q in quiz:\n    ans = input(q + "? ")\n    if ans == quiz[q]:\n        score = score + 1\nprint(score)'},
+  Q('إيه دور المتغير score؟',['يعدّ الإجابات الصح','يخزّن السؤال','يوقف اللعبة','يطبع الإجابة'],0),
+  {t:'run',q:'شغّل اللعبة وجاوب. المطلوب تطبع النقط في الآخر بالشكل: Score: ثم الرقم',starter:'quiz = {"2 + 2": "4", "Capital of Egypt": "Cairo"}\nscore = 0\nfor q in quiz:\n    ans = input(q + "? ")\n    if ans == quiz[q]:\n        score = score + 1\n',hint:'print("Score:", score)',sol:'quiz={"2 + 2":"4","Capital of Egypt":"Cairo"}\nscore=0\nfor q in quiz:\n    ans=input(q+"? ")\n    if ans==quiz[q]:\n        score=score+1\nprint("Score:", score)',inp:['4','Cairo'],check:(c,o)=>/Score:\s*2/.test(o)&&/for/.test(c)},
+  {t:'run',q:'ضيف سؤال تالت من عندك في القاموس، وطبع Great job! لو النقط كلها صح',starter:'quiz = {"2 + 2": "4", "Capital of Egypt": "Cairo"}\nscore = 0\nfor q in quiz:\n    ans = input(q + "? ")\n    if ans == quiz[q]:\n        score = score + 1\nprint("Score:", score)\n',hint:'quiz["3 + 3"] = "6"   # فوق الحلقة\nif score == len(quiz):\n    print("Great job!")',sol:'quiz={"2 + 2":"4","Capital of Egypt":"Cairo","3 + 3":"6"}\nscore=0\nfor q in quiz:\n    ans=input(q+"? ")\n    if ans==quiz[q]:\n        score=score+1\nprint("Score:", score)\nif score==len(quiz):\n    print("Great job!")',inp:['4','Cairo','6'],check:(c,o)=>/len\(quiz\)/.test(c)&&o.includes('Great job!')&&/Score:\s*3/.test(o)}
+ ]},
+ {id:'b4',icon:'🏆',boss:1,title:'التحدي الكبير',steps:[
+  {t:'teach',e:'🏆',h:'التحدي الكبير',p:['نصوص وقواميس وألعاب. أنت قريب من لقب خبير!']},
+  Q('إيه الناتج؟',['HI','hi','2','Error'],0,'print("hi".upper())'),
+  Q('إيه الناتج؟',['5','apple','Error','2'],0,'p = {"apple": 5}\nprint(p["apple"])'),
+  {t:'blank',q:'كمّل عشان تختار عنصر عشوائي',code:'import random\nx = random.___(["a", "b"])',opts:['choice','pick','get'],a:0},
+  Q('بنجيب قيمة من القاموس عن طريق؟',['المفتاح','الرقم دايما','الصوت','اللون'],0)
+ ]}
+]});
 
 /* ---------- الحالة والحفظ ---------- */
 const KEY='pyquest.v1';
@@ -251,7 +284,7 @@ function home(){
     });
     h+='</div>';
   });
-  const bd=[['b1','🥉 بطل الوحدة 1'],['b2','🥈 بطل الوحدة 2'],['b3','🥇 بطل الوحدة 3'],['l9','🎮 صانع ألعاب']];
+  const bd=[['b1','🥉 بطل الوحدة 1'],['b2','🥈 بطل الوحدة 2'],['b3','🥇 بطل الوحدة 3'],['b4','🏅 بطل الوحدة 4'],['l9','🎮 صانع ألعاب'],['l12','✊ حجر ورقة مقص'],['l13','🧠 صانع الكويز']];
   h+=`<div class="badges">${bd.map(b=>`<span class="badge ${S.done[b[0]]?'':'off'}">${b[1]}</span>`).join('')}</div><div class="wm">كمّل كل يوم عشان الـ 🔥 يكبر</div></div>`;
   app.innerHTML=h;window.scrollTo(0,0);
 }
