@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>PyQuest - تعلّم بايثون</title>
+<style>
+:root{--g:#58cc02;--gd:#46a302;--b:#1cb0f6;--bd:#1899d6;--r:#ff4b4b;--y:#ffc800;--ink:#3c3c3c;--mute:#777;--line:#e5e5e5;--bg:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f7f7f7}
+#app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+button{font-family:inherit;cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:2px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+.chip{font-weight:bold;font-size:15px}
+.home{padding:16px 16px 40px}
+.unit{margin:18px 0 6px;padding:14px;border-radius:16px;color:#fff;background:var(--g)}
+.unit.u2{background:var(--b)}.unit.u3{background:#a560e8}
+.unit h2{margin:0 0 4px;font-size:18px}.unit p{margin:0;font-size:14px;opacity:.95}
+.path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0}
+.node{width:76px;height:76px;border-radius:50%;border:none;font-size:30px;color:#fff;background:var(--g);box-shadow:0 6px 0 var(--gd);position:relative}
+.node:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gd)}
+.node.locked{background:#ddd;box-shadow:0 6px 0 #bbb;color:#999}
+.node.done{background:var(--y);box-shadow:0 6px 0 #d9a800}
+.node small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);color:var(--ink);font-size:12px;white-space:nowrap;font-weight:bold}
+.node-w{display:flex;flex-direction:column;align-items:center;margin-bottom:10px}
+.lesson{display:flex;flex-direction:column;min-height:100vh}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.x{background:none;border:none;font-size:24px;color:var(--mute)}
+.prog{flex:1;height:16px;background:var(--line);border-radius:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--g);border-radius:10px;transition:width .3s}
+.body{flex:1;padding:8px 20px 140px}
+.body h3{font-size:21px;margin:10px 0 12px}
+.body p{font-size:17px;line-height:1.8;margin:8px 0}
+pre,.code{direction:ltr;text-align:left;background:#1e1e2e;color:#cdd6f4;border-radius:12px;padding:12px 14px;font-family:Consolas,Menlo,monospace;font-size:15px;line-height:1.55;overflow-x:auto;white-space:pre;margin:10px 0}
+code{direction:ltr;unicode-bidi:embed;background:#eef;border-radius:5px;padding:1px 6px;font-family:Consolas,Menlo,monospace}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:14px;margin:10px 0;font-size:16px;color:var(--ink)}
+.opt.ltr{direction:ltr;text-align:left;font-family:Consolas,Menlo,monospace}
+.opt.sel{border-color:var(--b);background:#ddf4ff}
+.opt.ok{border-color:var(--g);background:#d7ffb8}.opt.bad{border-color:var(--r);background:#ffdfe0}
+.tokens,.answer{direction:ltr;display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:8px;border-radius:12px}
+.answer{border:2px dashed var(--line);background:#fafafa;margin:10px 0}
+.tok{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:10px;padding:8px 12px;font-family:Consolas,Menlo,monospace;font-size:16px}
+textarea.ed{width:100%;direction:ltr;text-align:left;min-height:150px;background:#1e1e2e;color:#cdd6f4;border:none;border-radius:12px;padding:12px;font-family:Consolas,Menlo,monospace;font-size:15px;line-height:1.5;resize:vertical}
+.out{direction:ltr;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:60px;font-family:Consolas,Menlo,monospace;font-size:15px;white-space:pre-wrap;margin-top:10px}
+.out.err{border-color:var(--r);color:#b00}
+.runbtn{background:var(--b);color:#fff;border:none;border-bottom:4px solid var(--bd);border-radius:12px;padding:10px 18px;font-size:16px;font-weight:bold;margin-top:10px}
+.hint{font-size:14px;color:var(--mute);margin-top:8px}
+.foot{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;padding:14px 16px;border-top:2px solid var(--line);background:#fff}
+.foot.ok{background:#d7ffb8}.foot.bad{background:#ffdfe0}
+.foot .msg{font-weight:bold;font-size:17px;margin-bottom:10px}
+.foot.ok .msg{color:var(--gd)}.foot.bad .msg{color:#d33}
+.go{width:100%;background:var(--g);color:#fff;border:none;border-bottom:5px solid var(--gd);border-radius:14px;padding:14px;font-size:18px;font-weight:bold}
+.go:disabled{background:#e5e5e5;color:#aaa;border-bottom-color:#ccc}
+.foot.bad .go{background:var(--r);border-bottom-color:#c33}
+.done-s{text-align:center;padding:60px 20px}
+.done-s .big{font-size:80px}
+.stats{display:flex;gap:12px;justify-content:center;margin:20px 0}
+.stat{border:2px solid var(--y);border-radius:14px;padding:12px 18px;font-weight:bold;font-size:18px}
+.wm{font-size:13px;color:var(--mute);text-align:center;padding:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ---------- بيانات الدروس ---------- */
+const UNITS=[
+{id:'u1',cls:'',title:'الوحدة 1: أول خطواتك',sub:'اطبع، خزّن، واسأل المستخدم',lessons:[
+ {id:'l1',icon:'👋',title:'print: خلّي الكمبيوتر يتكلم',steps:[
+  {t:'teach',h:'أول أمر في بايثون',p:['بايثون لغة بنكلم بيها الكمبيوتر. أول كلمة هتتعلمها هي <code>print</code> يعني "اطبع".','أي كلام بين علامتين " " بيظهر زي ما هو:'],code:'print("Hello!")'},
+  {t:'mcq',q:'إيه اللي هيظهر؟',code:'print("Hi Python")',opts:['Hi Python','print','"Hi Python"','Hi'],a:0},
+  {t:'order',q:'رتّب الكلمات عشان تطبع Hello',tokens:['print','(','"Hello"',')'],answer:['print','(','"Hello"',')'] },
+  {t:'mcq',q:'إيه الغلطة في السطر ده؟',code:'Print("Hello")',opts:['حرف P كبير، لازم print صغيرة','ناقص قوس','ناقص نقطة','مفيش غلطة'],a:0},
+  {t:'run',q:'دورك! اكتب برنامج يطبع اسمك واضغط تشغيل',starter:'# اكتب هنا\n',hint:'مثلا: print("My name is Ahmed")',check:(c,o)=>/print\s*\(/.test(c)&&o.trim().length>0},
+  {t:'run',q:'اطبع 3 سطور ورا بعض (3 print)',starter:'',hint:'كل print بتطبع سطر جديد',check:(c,o)=>(c.match(/print\s*\(/g)||[]).length>=3&&o.trim().split('\n').length>=3},
+  {t:'run',q:'تحدي: ارسم القطة بالـ print',starter:'print("  /\\\\_/\\\\  ")\n',hint:'كمّل الأسطر: ( o.o ) و  > ^ <',check:(c,o)=>(c.match(/print\s*\(/g)||[]).length>=3&&o.includes('o.o')}
+ ]},
+ {id:'l2',icon:'📦',title:'المتغيرات: علب بنخزن فيها',steps:[
+  {t:'teach',h:'المتغير زي علبة',p:['المتغير علبة عليها اسم وجواها قيمة. بنكتب الاسم وبعدين <code>=</code> وبعدين القيمة.','الكلام بيتحط بين " " والأرقام من غير علامات.'],code:'name = "Ahmed"\nage = 12\nprint(name)\nprint(age)'},
+  {t:'mcq',q:'إيه اللي هيظهر؟',code:'x = 5\nprint(x)',opts:['5','x','"x"','x = 5'],a:0},
+  {t:'mcq',q:'إيه اللي هيظهر؟',code:'pet = "cat"\nprint(pet)',opts:['cat','pet','"cat"','pet = cat'],a:0},
+  {t:'mcq',q:'اختار الطريقة الصح لتخزين العمر 12 في متغير اسمه age',opts:['age = 12','12 = age','age == 12 =','= age 12'],a:0,ltr:true},
+  {t:'mcq',q:'إيه اللي هيظهر؟',code:'a = 3\na = 10\nprint(a)',opts:['10','3','13','a'],a:0},
+  {t:'run',q:'خزّن اسمك في متغير name واطبعه',starter:'',hint:'name = "..." وبعدين print(name)',check:(c,o)=>/name\s*=/.test(c)&&/print\s*\(\s*name\s*\)/.test(c)&&o.trim().length>0},
+  {t:'run',q:'اطبع جملة فيها اسمك وعمرك باستخدام المتغيرات',starter:'name = "Ahmed"\nage = 12\n',hint:'print("My name is", name, "and I am", age)',check:(c,o)=>/print\s*\(.*name.*age/.test(c.replace(/\n/g,' '))&&o.trim().length>5}
+ ]},
+ {id:'l3',icon:'💬',title:'input: اسأل المستخدم',steps:[
+  {t:'teach',h:'خلّي البرنامج يسأل',p:['<code>input</code> بيسأل سؤال وبيستنى إجابة، وبنخزنها في متغير.','لما تشغّل البرنامج هتظهر نافذة تكتب فيها إجابتك.'],code:'name = input("What is your name? ")\nprint("Hello", name)'},
+  {t:'mcq',q:'إيه وظيفة input؟',opts:['تاخد إجابة من اللي بيستخدم البرنامج','تطبع كلام','تمسح الشاشة','تقفل البرنامج'],a:0},
+  {t:'mcq',q:'في السطر ده، فين بتتخزن الإجابة؟',code:'city = input("Where do you live? ")',opts:['city','input','Where','live'],a:0},
+  {t:'run',q:'اعمل برنامج يسأل: ما اسمك؟ وبعدين يقوله Hello واسمه',starter:'name = input("What is your name? ")\n',hint:'كمّل بـ print("Hello", name)',check:(c,o)=>/input\s*\(/.test(c)&&/print\s*\(/.test(c)&&o.trim().length>0},
+  {t:'run',q:'تحدي: اسأل عن اسمه وعن أكلته المفضلة، واطبع الاتنين في جملة',starter:'',hint:'استخدم متغيرين وبعدين print(name, "loves", food)',check:(c,o)=>(c.match(/input\s*\(/g)||[]).length>=2&&/print\s*\(/.test(c)&&o.trim().length>0}
+ ]}
+]},
+{id:'u2',cls:'u2',title:'الوحدة 2: أرقام وقرارات',sub:'حاسبة، if، وألعاب',lessons:[
+ {id:'l4',icon:'🧮',title:'الأرقام: حاسبة بايثون',steps:[
+  {t:'teach',h:'بايثون بتحسب',p:['العلامات: <code>+</code> جمع، <code>-</code> طرح، <code>*</code> ضرب، <code>/</code> قسمة.','لو عايز تحسب رقم جاي من input لازم تحوّله بـ <code>int</code>.'],code:'a = 7\nb = 3\nprint(a + b)\nprint(a * b)\nx = int(input("Number? "))\nprint(x * 2)'},
+  {t:'mcq',q:'إيه الناتج؟',code:'print(4 * 5)',opts:['20','45','9','4*5'],a:0},
+  {t:'mcq',q:'إيه الناتج؟',code:'print(10 - 3 * 2)',opts:['4','14','7','6'],a:0},
+  {t:'mcq',q:'ليه بنكتب int(input(...))؟',opts:['عشان نحوّل الإجابة لرقم نقدر نحسب بيه','عشان الشاشة تتمسح','عشان البرنامج يبقى أسرع','مفيش سبب'],a:0},
+  {t:'run',q:'اعمل حاسبة: اسأل عن رقمين واطبع مجموعهم',starter:'a = int(input("First number: "))\n',hint:'b = int(input(...)) وبعدين print(a + b)',check:(c,o)=>(c.match(/int\s*\(\s*input/g)||[]).length>=2&&/\+/.test(c)&&/\d/.test(o)},
+  {t:'run',q:'تطبيق عملي: حاسبة خصم. اسأل عن السعر، واطبع السعر بعد خصم 10%',starter:'price = int(input("Price: "))\n',hint:'السعر بعد الخصم = price * 0.9',check:(c,o)=>/input/.test(c)&&/(0\.9|0\.1|10\s*\/\s*100|\*\s*90)/.test(c)&&/\d/.test(o)}
+ ]},
+ {id:'l5',icon:'🔀',title:'if / else: بيّن قرارات',steps:[
+  {t:'teach',h:'البرنامج بياخد قرار',p:['<code>if</code> معناها "لو". لو الشرط صح بينفّذ الأسطر اللي تحته، ولو مش صح بينفّذ اللي تحت <code>else</code>.','لاحظ النقطتين <code>:</code> والمسافة قبل الأسطر الداخلية، دي مهمة جدا.'],code:'age = 12\nif age >= 18:\n    print("Adult")\nelse:\n    print("Kid")'},
+  {t:'mcq',q:'إيه اللي هيظهر؟',code:'x = 5\nif x > 3:\n    print("Big")\nelse:\n    print("Small")',opts:['Big','Small','Big Small','مفيش حاجة'],a:0},
+  {t:'mcq',q:'إيه اللي هيظهر؟',code:'x = 1\nif x > 3:\n    print("Big")\nelse:\n    print("Small")',opts:['Small','Big','Big Small','مفيش حاجة'],a:0},
+  {t:'mcq',q:'إيه اللي ناقص عشان الكود يشتغل؟',code:'if x == 5\n    print("Five")',opts:['النقطتين : بعد الشرط','قوس','كلمة then','علامة ;'],a:0},
+  {t:'run',q:'اسأل عن عمر المستخدم، واطبع Kid لو أقل من 13، وغير كده اطبع Teen',starter:'age = int(input("Age: "))\n',hint:'if age < 13:\n    print("Kid")\nelse:\n    print("Teen")',check:(c,o)=>/if\s+.*:/.test(c)&&/else\s*:/.test(c)&&/(Kid|Teen)/.test(o)},
+  {t:'run',q:'لعبة: خمّن الرقم السري 7. اسأل المستخدم وقوله Correct أو Wrong',starter:'guess = int(input("Guess the number: "))\n',hint:'if guess == 7: (علامتين =)',check:(c,o)=>/==\s*7/.test(c)&&/(Correct|Wrong)/.test(o)}
+ ]},
+ {id:'l6',icon:'🔁',title:'التكرار: for و turtle',steps:[
+  {t:'teach',h:'اطلب من الكمبيوتر يكرر',p:['بدل ما تكتب print عشر مرات، استخدم <code>for</code>.','<code>range(5)</code> معناها 5 مرات. الأسطر الداخلية لازم تبقى مزاحة (4 مسافات).'],code:'for i in range(3):\n    print("Python is fun")'},
+  {t:'mcq',q:'كام مرة هيطبع؟',code:'for i in range(4):\n    print("Hi")',opts:['4','3','5','مرة واحدة'],a:0},
+  {t:'mcq',q:'إيه اللي هيظهر؟',code:'for i in range(3):\n    print(i)',opts:['0 1 2 (كل رقم في سطر)','1 2 3','0 1 2 3','i i i'],a:0},
+  {t:'run',q:'اطبع جدول ضرب 5 من 1 لـ 10',starter:'for i in range(1, 11):\n    print(i * 5)\n',hint:'جرّب تشغّل الأول وبعدين غيّر الرقم 5',check:(c,o)=>/for\s+/.test(c)&&o.includes('50')},
+  {t:'run',q:'تحدي: اطبع عدّاد تنازلي من 5 لـ 1 وبعدين Go!',starter:'for i in range(5, 0, -1):\n    print(i)\n',hint:'كمّل: print("Go!") بعد اللفة، من غير مسافات',check:(c,o)=>/for\s+/.test(c)&&o.includes('5')&&o.includes('1')&&o.includes('Go!')}
+ ]}
+]}
+];
+
+/* ---------- الحالة والحفظ ---------- */
+const KEY='pyquest.v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.xp=S.xp||0;S.done=S.done||{};S.streak=S.streak||0;S.last=S.last||'';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const flat=UNITS.flatMap(u=>u.lessons);
+function unlocked(i){return i===0||S.done[flat[i-1].id]}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+
+/* ---------- الشاشة الرئيسية ---------- */
+function home(){
+  let h=`<div class="top"><span class="chip">🐍 PyQuest</span><span class="chip">🔥 ${S.streak}</span><span class="chip">⭐ ${S.xp} XP</span></div><div class="home">`;
+  let idx=0;
+  UNITS.forEach(u=>{
+    h+=`<div class="unit ${u.cls}"><h2>${u.title}</h2><p>${u.sub}</p></div><div class="path">`;
+    u.lessons.forEach((l,i)=>{
+      const k=idx++;const done=S.done[l.id],lock=!unlocked(k);
+      const off=[0,40,-40][i%3];
+      h+=`<div class="node-w" style="transform:translateX(${off}px)"><button class="node ${done?'done':''} ${lock?'locked':''}" ${lock?'disabled':''} onclick="startLesson('${l.id}')">${lock?'🔒':done?'✔':l.icon}<small>${l.title.split(':')[0]}</small></button></div>`;
+    });
+    h+='</div>';
+  });
+  h+=`<div class="wm">كمّل كل يوم عشان الـ 🔥 يكبر</div></div>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+
+/* ---------- الدرس ---------- */
+let L,step,sel,ordered,checked,xpGain,wrong;
+function startLesson(id){L=flat.find(l=>l.id===id);step=0;xpGain=0;wrong=0;render()}
+function render(){
+  const s=L.steps[step];sel=null;ordered=[];checked=false;
+  let b='';
+  if(s.t==='teach'){
+    b=`<h3>${s.h}</h3>${s.p.map(x=>`<p>${x}</p>`).join('')}${s.code?`<pre>${esc(s.code)}</pre>`:''}`;
+  }else if(s.t==='mcq'){
+    b=`<h3>${s.q}</h3>${s.code?`<pre>${esc(s.code)}</pre>`:''}${s.opts.map((o,i)=>`<button class="opt ${s.ltr?'ltr':''}" id="o${i}" onclick="pick(${i})">${esc(o)}</button>`).join('')}`;
+  }else if(s.t==='order'){
+    const t=[...s.tokens].sort(()=>Math.random()-.5);
+    b=`<h3>${s.q}</h3><div class="answer" id="ans"></div><div class="tokens" id="toks">${t.map((x,i)=>`<button class="tok" data-i="${i}" onclick="tok(this,'${x.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')">${esc(x)}</button>`).join('')}</div>`;
+  }else if(s.t==='run'){
+    b=`<h3>${s.q}</h3><textarea class="ed" id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">${esc(s.starter)}</textarea><button class="runbtn" onclick="runCode()">▶ تشغيل</button><div class="out" id="out">النتيجة هتظهر هنا</div><div class="hint">💡 ${esc(s.hint)}</div><div class="hint" id="pystat"></div>`;
+  }
+  const n=L.steps.length;
+  app.innerHTML=`<div class="lesson"><div class="bar"><button class="x" onclick="home()">✕</button><div class="prog"><i style="width:${step/n*100}%"></i></div><span class="chip">${step+1}/${n}</span></div><div class="body">${b}</div><div class="foot" id="foot"><button class="go" id="go" onclick="onGo()" ${(s.t==='teach'||s.t==='run')?'':'disabled'}>${s.t==='teach'?'يلا':'تحقق'}</button></div></div>`;
+  window.scrollTo(0,0);
+}
+function pick(i){if(checked)return;sel=i;document.querySelectorAll('.opt').forEach((e,j)=>e.classList.toggle('sel',i===j));$('#go').disabled=false}
+function tok(el,x){if(checked)return;el.disabled=true;el.style.opacity=.3;ordered.push(x);const b=document.createElement('button');b.className='tok';b.textContent=x;b.onclick=()=>{ordered.splice(ordered.indexOf(x),1);b.remove();el.disabled=false;el.style.opacity=1;$('#go').disabled=ordered.length===0};$('#ans').appendChild(b);$('#go').disabled=false}
+let ranOk=false,lastOut='';
+function onGo(){
+  const s=L.steps[step];
+  if(checked){return next()}
+  if(s.t==='teach'){return next()}
+  let ok=false;
+  if(s.t==='mcq'){ok=sel===s.a;document.querySelectorAll('.opt').forEach((e,j)=>{if(j===s.a)e.classList.add('ok');else if(j===sel)e.classList.add('bad')})}
+  else if(s.t==='order'){ok=JSON.stringify(ordered)===JSON.stringify(s.answer)}
+  else if(s.t==='run'){const c=$('#ed').value;ok=!!(lastOut!==null&&ranOk&&s.check(c,lastOut))}
+  checked=true;
+  const f=$('#foot');
+  if(ok){xpGain+=10;f.className='foot ok';f.innerHTML=`<div class="msg">✅ ممتاز! +10 XP</div><button class="go" onclick="onGo()">كمّل</button>`}
+  else{wrong++;f.className='foot bad';
+    if(s.t==='run'){f.innerHTML=`<div class="msg">❌ لسه، جرّب تاني. ${ranOk?'الناتج مش زي المطلوب':'شغّل الكود الأول'}</div><button class="go" onclick="retry()">جرّب تاني</button>`}
+    else{f.innerHTML=`<div class="msg">❌ مش الإجابة الصح. الصح موضّح فوق</div><button class="go" onclick="onGo()">كمّل</button>`}}
+}
+function retry(){checked=false;const f=$('#foot');f.className='foot';f.innerHTML=`<button class="go" id="go" onclick="onGo()">تحقق</button>`}
+function next(){
+  step++;ranOk=false;lastOut='';
+  if(step>=L.steps.length)return finish();
+  render();
+}
+function finish(){
+  const first=!S.done[L.id];S.done[L.id]=true;
+  const bonus=first?20:0;S.xp+=xpGain+bonus;
+  const today=new Date().toDateString();
+  if(S.last!==today){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=today}
+  save();
+  app.innerHTML=`<div class="done-s"><div class="big">🎉</div><h2>خلّصت الدرس!</h2><p>${L.title}</p><div class="stats"><div class="stat">⭐ +${xpGain+bonus} XP</div><div class="stat">🔥 ${S.streak}</div></div><div class="foot"><button class="go" onclick="home()">رجوع للخريطة</button></div></div>`;
+}
+
+/* ---------- تشغيل بايثون (Pyodide) ---------- */
+let pyP=null;
+function loadPy(){
+  if(pyP)return pyP;
+  pyP=new Promise((res,rej)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+    sc.onload=async()=>{try{const p=await loadPyodide();res(p)}catch(e){rej(e)}};
+    sc.onerror=()=>rej(new Error('offline'));
+    document.head.appendChild(sc);
+  });
+  pyP.catch(()=>{pyP=null});
+  return pyP;
+}
+async function runCode(){
+  const out=$('#out'),st=$('#pystat');
+  st.textContent='⏳ بيجهّز بايثون (أول مرة بياخد ثواني)...';
+  let py;
+  try{py=await loadPy()}catch(e){st.textContent='';out.className='out err';out.textContent='مش قادر يحمّل بايثون. اتأكد إن النت شغال وجرّب تاني.';ranOk=false;return}
+  st.textContent='';
+  let buf='';
+  py.setStdout({batched:x=>buf+=x+'\n'});
+  py.setStderr({batched:x=>buf+=x+'\n'});
+  const ask=window.__inputs;
+  py.setStdin({stdin:()=>{if(ask&&ask.length)return ask.shift();const r=window.prompt('اكتب إجابتك:');return r===null?'':r}});
+  const code=$('#ed').value;
+  try{
+    await py.runPythonAsync(code);
+    out.className='out';out.textContent=buf||'(البرنامج اشتغل ومطبعش حاجة)';ranOk=true;lastOut=buf;
+  }catch(e){
+    let m=String(e.message||e).split('\n').filter(x=>x.trim());
+    out.className='out err';out.textContent='❗ في غلطة:\n'+m.slice(-1).join('\n');ranOk=false;lastOut=buf;
+  }
+}
+home();
+</script>
+</body>
+</html>
