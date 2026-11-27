@@ -23,7 +23,7 @@ button{font-family:inherit;cursor:pointer}
 .lvlbar i{display:block;height:100%;background:linear-gradient(90deg,var(--y),#ff9600);border-radius:8px;transition:width .6s}
 .home{padding:6px 16px 40px}
 .unit{margin:18px 0 6px;padding:14px;border-radius:18px;color:#fff;background:var(--g);box-shadow:0 5px 0 var(--gd)}
-.unit.u2{background:var(--b);box-shadow:0 5px 0 var(--bd)}.unit.u3{background:var(--p);box-shadow:0 5px 0 #8446c4}.unit.u4{background:#ff9600;box-shadow:0 5px 0 #cc7800}
+.unit.u2{background:var(--b);box-shadow:0 5px 0 var(--bd)}.unit.u3{background:var(--p);box-shadow:0 5px 0 #8446c4}.unit.u5{background:#e11d8f;box-shadow:0 5px 0 #a8126a}.unit.u4{background:#ff9600;box-shadow:0 5px 0 #cc7800}
 .unit h2{margin:0 0 4px;font-size:19px}.unit p{margin:0;font-size:14px;opacity:.95}
 .path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0}
 .node{width:84px;height:84px;border-radius:50%;border:none;font-size:34px;color:#fff;background:var(--g);box-shadow:0 7px 0 var(--gd);position:relative}
@@ -241,6 +241,72 @@ UNITS.push({id:'u4',cls:'u4',title:'الوحدة 4: نصوص وقواميس وأ
   Q('بنجيب قيمة من القاموس عن طريق؟',['المفتاح','الرقم دايما','الصوت','اللون'],0)
  ]}
 ]});
+UNITS.push({id:'u5',cls:'u4',title:'الوحدة 5: مشاريع بالحلقات والدوال',sub:'أكبر شوية وأحلى',lessons:[
+ {id:'l14',icon:'🔁',title:'while و break',steps:[
+  {t:'teach',e:'🔁',h:'كرر لحد ما أقولك وقّف',p:['<code>while True:</code> بتكرر للأبد، و<code>break</code> بتوقفها وقت ما تحب. مفيدة في الألعاب والقوايم.'],code:'total = 0\nwhile True:\n    n = int(input("Number (0 to stop): "))\n    if n == 0:\n        break\n    total = total + n\nprint(total)'},
+  Q('إيه اللي بتعمله break؟',['توقف الحلقة','تكمل الحلقة','تمسح المتغير','تطبع حاجة'],0),
+  {t:'run',q:'اكتب برنامج يجمع الأرقام اللي المستخدم يكتبها لحد ما يكتب 0، وبعدين يطبع المجموع',starter:'total = 0\nwhile True:\n    n = int(input("Number: "))\n',hint:'    if n == 0:\n        break\n    total = total + n\nprint(total)',sol:'total=0\nwhile True:\n    n=int(input("Number: "))\n    if n==0:\n        break\n    total=total+n\nprint(total)',inp:['5','10','0'],check:(c,o)=>/break/.test(c)&&o.trim().endsWith('15')},
+  {t:'run',q:'عدّ تنازلي: اطبع الأرقام من 5 لـ 1 بـ while، وبعدها اطبع Go!',starter:'n = 5\n',hint:'while n > 0:\n    print(n)\n    n = n - 1\nprint("Go!")',sol:'n=5\nwhile n>0:\n    print(n)\n    n=n-1\nprint("Go!")',inp:[],check:(c,o)=>/while/.test(c)&&o.trim().split('\n').join(',')==='5,4,3,2,1,Go!'}
+ ]},
+ {id:'l15',icon:'🧮',title:'مشروع: آلة حاسبة',steps:[
+  {t:'teach',e:'🧮',h:'دوال + شروط = آلة حاسبة',p:['هنعمل دالة <code>calc</code> بتاخد رقمين وعملية وترجّع النتيجة.'],code:'def calc(a, b, op):\n    if op == "+":\n        return a + b\n    elif op == "-":\n        return a - b\n    return None\n\nprint(calc(5, 3, "+"))'},
+  Q('إيه اللي هتطبعه calc(9, 4, "-")؟',['5','13','9','None'],0,'def calc(a, b, op):\n    if op == "+":\n        return a + b\n    elif op == "-":\n        return a - b\n    return None'),
+  {t:'run',q:'كمّل الدالة عشان تدعم * و / كمان، واطبع calc(6, 3, "*") وcalc(6, 3, "/")',starter:'def calc(a, b, op):\n    if op == "+":\n        return a + b\n    elif op == "-":\n        return a - b\n    \nprint(calc(6, 3, "*"))\nprint(calc(6, 3, "/"))',hint:'    elif op == "*":\n        return a * b\n    elif op == "/":\n        return a / b',sol:'def calc(a, b, op):\n    if op == "+":\n        return a + b\n    elif op == "-":\n        return a - b\n    elif op == "*":\n        return a * b\n    elif op == "/":\n        return a / b\nprint(calc(6, 3, "*"))\nprint(calc(6, 3, "/"))',inp:[],check:(c,o)=>o.trim().split('\n').join(',')==='18,2.0'},
+  {t:'run',q:'مشروع: اسأل عن رقمين وعملية، واطبع النتيجة باستخدام الدالة',starter:'def calc(a, b, op):\n    if op == "+":\n        return a + b\n    elif op == "-":\n        return a - b\n    elif op == "*":\n        return a * b\n    elif op == "/":\n        return a / b\n',hint:'a = int(input("First: "))\nb = int(input("Second: "))\nop = input("Operation: ")\nprint(calc(a, b, op))',sol:'def calc(a, b, op):\n    if op == "+":\n        return a + b\n    elif op == "-":\n        return a - b\n    elif op == "*":\n        return a * b\n    elif op == "/":\n        return a / b\na=int(input("First: "))\nb=int(input("Second: "))\nop=input("Operation: ")\nprint(calc(a,b,op))',inp:['8','4','+'],check:(c,o)=>/input/.test(c)&&/calc\(/.test(c)&&o.trim().endsWith('12')}
+ ]},
+ {id:'l16',icon:'🗺️',title:'مشروع: لعبة مغامرة نصية',steps:[
+  {t:'teach',e:'🗺️',h:'اللاعب يختار والقصة تتغير',p:['اللعبة النصية بتسأل اللاعب يختار، وبتستخدم <code>if / elif / else</code> عشان القصة تمشي في طريق مختلف.'],code:'print("You see two doors.")\nchoice = input("left or right? ")\nif choice == "left":\n    print("A friendly dragon!")\nelse:\n    print("A treasure room!")'},
+  Q('اللعبة بتحدد القصة بإيه؟',['اختيار اللاعب مع if','الصدفة بس','اسم الملف','الصوت'],0),
+  {t:'run',q:'ضيف باب تالت اسمه middle: اطبع You found a key! وشغّل اللعبة باختيار middle',starter:'print("You see three doors.")\nchoice = input("left, middle or right? ")\nif choice == "left":\n    print("A friendly dragon!")\n',hint:'elif choice == "middle":\n    print("You found a key!")\nelse:\n    print("A treasure room!")',sol:'print("You see three doors.")\nchoice=input("left, middle or right? ")\nif choice=="left":\n    print("A friendly dragon!")\nelif choice=="middle":\n    print("You found a key!")\nelse:\n    print("A treasure room!")',inp:['middle'],check:(c,o)=>/middle/.test(c)&&o.includes('You found a key!')},
+  {t:'run',q:'مشروع: اعمل مغامرة من سؤالين: السؤال الأول يختار الطريق، والتاني يحدد النهاية. لازم تستخدم input مرتين و if متداخلة (if جوه if)',starter:'print("A forest path splits.")\npath = input("left or right? ")\nif path == "left":\n    \nelse:\n    print("You reach a river.")\n',hint:'    action = input("fight or run? ")\n    if action == "fight":\n        print("You win!")\n    else:\n        print("You escape!")',sol:'print("A forest path splits.")\npath=input("left or right? ")\nif path=="left":\n    action=input("fight or run? ")\n    if action=="fight":\n        print("You win!")\n    else:\n        print("You escape!")\nelse:\n    print("You reach a river.")',inp:['left','fight'],check:(c,o)=>(c.match(/input\(/g)||[]).length>=2&&/\n\s+if /.test(c)&&o.includes('You win!')}
+ ]},
+ {id:'l17',icon:'🛒',title:'مشروع: عربة التسوق',steps:[
+  {t:'teach',e:'🛒',h:'قايمة + قاموس + حلقة',p:['القاموس بيخزّن الأسعار، والقايمة بتخزّن اللي اشتريته، والحلقة بتحسب الإجمالي.'],code:'prices = {"apple": 5, "milk": 12, "bread": 3}\ncart = ["apple", "bread", "apple"]\ntotal = 0\nfor item in cart:\n    total = total + prices[item]\nprint(total)'},
+  Q('إيه ناتج الكود اللي فوق؟',['13','20','5','Error'],0),
+  {t:'run',q:'احسب إجمالي العربة: milk وbread وmilk، واطبع الإجمالي',starter:'prices = {"apple": 5, "milk": 12, "bread": 3}\ncart = ["milk", "bread", "milk"]\n',hint:'total = 0\nfor item in cart:\n    total = total + prices[item]\nprint(total)',sol:'prices={"apple":5,"milk":12,"bread":3}\ncart=["milk","bread","milk"]\ntotal=0\nfor item in cart:\n    total=total+prices[item]\nprint(total)',inp:[],check:(c,o)=>o.trim()==='27'},
+  {t:'run',q:'مشروع: خلّي المستخدم يكتب أسماء المنتجات لحد ما يكتب done، واطبع الإجمالي',starter:'prices = {"apple": 5, "milk": 12, "bread": 3}\ntotal = 0\nwhile True:\n    item = input("Item (or done): ")\n',hint:'    if item == "done":\n        break\n    total = total + prices[item]\nprint("Total:", total)',sol:'prices={"apple":5,"milk":12,"bread":3}\ntotal=0\nwhile True:\n    item=input("Item (or done): ")\n    if item=="done":\n        break\n    total=total+prices[item]\nprint("Total:", total)',inp:['apple','milk','done'],check:(c,o)=>/break/.test(c)&&o.includes('Total: 17')}
+ ]},
+ {id:'b5',icon:'🏆',boss:1,title:'تحدي الوحدة 5',steps:[
+  {t:'teach',e:'🏆',h:'تحدي المشاريع',p:['حلقات ودوال ومشاريع. جاهز؟']},
+  Q('إيه الناتج؟',['3','2','1','0'],0,'n = 0\nwhile True:\n    n = n + 1\n    if n == 3:\n        break\nprint(n)'),
+  Q('إيه الناتج؟',['7','12','3','Error'],0,'def f(a, b):\n    return a + b\nprint(f(3, 4))'),
+  {t:'blank',q:'كمّل عشان توقف الحلقة',code:'while True:\n    ___',opts:['break','stop','exit'],a:0},
+  Q('الحلقة اللي بتكرر لحد ما الشرط يبقى غلط؟',['while','if','def','print'],0,null,true)
+ ]}
+]});
+UNITS.push({id:'u6',cls:'u2',title:'الوحدة 6: الكلاسات (OOP)',sub:'اعمل أنواعك الخاصة',lessons:[
+ {id:'l18',icon:'🐶',title:'أول كلاس: حيوان أليف',steps:[
+  {t:'teach',e:'🐶',h:'الكلاس قالب والكائن نسخة',p:['الكلاس زي قالب الكيك، وكل كيكة طلعت منه اسمها <b>كائن</b>. جوه الكلاس بنكتب <code>__init__</code> عشان نحط بيانات الكائن، و<code>self</code> يعني الكائن نفسه.'],code:'class Pet:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        print(self.name, "says hi!")\n\nmy_pet = Pet("Bella")\nmy_pet.speak()'},
+  Q('إيه معنى self؟',['الكائن نفسه','اسم الكلاس','رقم','لون'],0),
+  {t:'blank',q:'كمّل عشان تعمل كائن من الكلاس',code:'p = ___("Max")',opts:['Pet','self','def'],a:0},
+  {t:'run',q:'اعمل كلاس Pet فيه name ودالة speak تطبع الاسم و says hi!، واعمل حيوانين وخلّيهم يتكلموا',starter:'class Pet:\n    \na = Pet("Bella")\nb = Pet("Max")\na.speak()\nb.speak()',hint:'    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        print(self.name, "says hi!")',sol:'class Pet:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        print(self.name, "says hi!")\na=Pet("Bella")\nb=Pet("Max")\na.speak()\nb.speak()',inp:[],check:(c,o)=>/class Pet/.test(c)&&o.includes('Bella says hi!')&&o.includes('Max says hi!')}
+ ]},
+ {id:'l19',icon:'⚔️',title:'شخصية لعبة بصحة وطاقة',steps:[
+  {t:'teach',e:'⚔️',h:'الكائن بيفتكر حالته',p:['الشخصية ليها <code>health</code> وبتتغير لما تتضرب. الدوال بتغيّر بيانات الكائن.'],code:'class Hero:\n    def __init__(self, name):\n        self.name = name\n        self.health = 100\n    def hit(self, damage):\n        self.health = self.health - damage\n\nh = Hero("Ali")\nh.hit(30)\nprint(h.health)'},
+  Q('بعد h.hit(30) على Hero جديد، الصحة؟',['70','100','30','0'],0),
+  {t:'run',q:'ضيف دالة heal(x) بتزوّد الصحة. اضرب البطل 40 وبعدين عالجه 10 واطبع الصحة',starter:'class Hero:\n    def __init__(self, name):\n        self.name = name\n        self.health = 100\n    def hit(self, damage):\n        self.health = self.health - damage\n    \nh = Hero("Ali")\nh.hit(40)\nh.heal(10)\nprint(h.health)',hint:'    def heal(self, x):\n        self.health = self.health + x',sol:'class Hero:\n    def __init__(self, name):\n        self.name = name\n        self.health = 100\n    def hit(self, damage):\n        self.health = self.health - damage\n    def heal(self, x):\n        self.health = self.health + x\nh=Hero("Ali")\nh.hit(40)\nh.heal(10)\nprint(h.health)',inp:[],check:(c,o)=>/def heal/.test(c)&&o.trim()==='70'},
+  {t:'run',q:'ضيف دالة is_alive ترجّع True لو الصحة أكبر من 0. اضرب البطل 100 واطبع is_alive',starter:'class Hero:\n    def __init__(self):\n        self.health = 100\n    def hit(self, d):\n        self.health = self.health - d\n    \nh = Hero()\nh.hit(100)\nprint(h.is_alive())',hint:'    def is_alive(self):\n        return self.health > 0',sol:'class Hero:\n    def __init__(self):\n        self.health = 100\n    def hit(self, d):\n        self.health = self.health - d\n    def is_alive(self):\n        return self.health > 0\nh=Hero()\nh.hit(100)\nprint(h.is_alive())',inp:[],check:(c,o)=>/def is_alive/.test(c)&&o.trim()==='False'}
+ ]},
+ {id:'l20',icon:'🧬',title:'الوراثة: كلاس يرث كلاس',steps:[
+  {t:'teach',e:'🧬',h:'الابن بياخد من الأب',p:['لو عندك Animal فيها حاجات مشتركة، تقدر تعمل Dog يرث منها وتضيف أو تغيّر. بنكتب <code>class Dog(Animal):</code>.'],code:'class Animal:\n    def sound(self):\n        return "..."\n\nclass Dog(Animal):\n    def sound(self):\n        return "Woof"\n\nprint(Animal().sound())\nprint(Dog().sound())'},
+  Q('class Dog(Animal) معناها؟',['Dog يرث من Animal','Animal يرث من Dog','نفس الشيء','دالة'],0),
+  {t:'run',q:'اعمل Cat يرث من Animal وصوته Meow، واطبع صوته',starter:'class Animal:\n    def sound(self):\n        return "..."\n',hint:'class Cat(Animal):\n    def sound(self):\n        return "Meow"\nprint(Cat().sound())',sol:'class Animal:\n    def sound(self):\n        return "..."\nclass Cat(Animal):\n    def sound(self):\n        return "Meow"\nprint(Cat().sound())',inp:[],check:(c,o)=>/class Cat\(Animal\)/.test(c)&&o.trim()==='Meow'},
+  {t:'run',q:'اعمل Enemy فيه health=50، و Boss يرث منه ويخلي الصحة 200 باستخدام super(). اطبع صحة الـ Boss',starter:'class Enemy:\n    def __init__(self):\n        self.health = 50\n\nclass Boss(Enemy):\n    \nprint(Boss().health)',hint:'    def __init__(self):\n        super().__init__()\n        self.health = 200',sol:'class Enemy:\n    def __init__(self):\n        self.health = 50\nclass Boss(Enemy):\n    def __init__(self):\n        super().__init__()\n        self.health = 200\nprint(Boss().health)',inp:[],check:(c,o)=>/super\(\)/.test(c)&&o.trim()==='200'}
+ ]},
+ {id:'l21',icon:'🥊',title:'مشروع: معركة الأبطال',steps:[
+  {t:'teach',e:'🥊',h:'كل اللي اتعلمناه في لعبة',p:['هنعمل لاعبين من نفس الكلاس، ويتضاربوا بالدور لحد ما واحد صحته تخلص.'],code:'class Fighter:\n    def __init__(self, name, power):\n        self.name = name\n        self.power = power\n        self.health = 100\n    def attack(self, other):\n        other.health = other.health - self.power\n        print(self.name, "hits", other.name)'},
+  Q('attack(self, other) بتعمل إيه؟',['تنقص صحة اللاعب التاني','تنقص صحتك','تمسح اللاعب','تغيّر الاسم'],0),
+  {t:'run',q:'اعمل لاعبين: Ali قوته 30 وSara قوتها 40. خلّي Ali يضرب Sara وبعدين Sara تضرب Ali، واطبع صحة كل واحد',starter:'class Fighter:\n    def __init__(self, name, power):\n        self.name = name\n        self.power = power\n        self.health = 100\n    def attack(self, other):\n        other.health = other.health - self.power\n        print(self.name, "hits", other.name)\n',hint:'ali = Fighter("Ali", 30)\nsara = Fighter("Sara", 40)\nali.attack(sara)\nsara.attack(ali)\nprint(ali.health, sara.health)',sol:'class Fighter:\n    def __init__(self, name, power):\n        self.name = name\n        self.power = power\n        self.health = 100\n    def attack(self, other):\n        other.health = other.health - self.power\n        print(self.name, "hits", other.name)\nali=Fighter("Ali",30)\nsara=Fighter("Sara",40)\nali.attack(sara)\nsara.attack(ali)\nprint(ali.health, sara.health)',inp:[],check:(c,o)=>o.includes('Ali hits Sara')&&o.trim().endsWith('60 70')},
+  {t:'run',q:'مشروع: كرر الضرب بالدور بحلقة while لحد ما صحة واحد تبقى 0 أو أقل، واطبع اسم الفايز',starter:'class Fighter:\n    def __init__(self, name, power):\n        self.name = name\n        self.power = power\n        self.health = 100\n    def attack(self, other):\n        other.health = other.health - self.power\nali = Fighter("Ali", 30)\nsara = Fighter("Sara", 40)\n',hint:'while True:\n    ali.attack(sara)\n    if sara.health <= 0:\n        print("Winner: Ali")\n        break\n    sara.attack(ali)\n    if ali.health <= 0:\n        print("Winner: Sara")\n        break',sol:'class Fighter:\n    def __init__(self, name, power):\n        self.name = name\n        self.power = power\n        self.health = 100\n    def attack(self, other):\n        other.health = other.health - self.power\nali=Fighter("Ali",30)\nsara=Fighter("Sara",40)\nwhile True:\n    ali.attack(sara)\n    if sara.health<=0:\n        print("Winner: Ali")\n        break\n    sara.attack(ali)\n    if ali.health<=0:\n        print("Winner: Sara")\n        break',inp:[],check:(c,o)=>/while/.test(c)&&/Winner: (Ali|Sara)/.test(o)}
+ ]},
+ {id:'b6',icon:'🏆',boss:1,title:'تحدي الوحدة 6',steps:[
+  {t:'teach',e:'🏆',h:'تحدي الكلاسات',p:['كلاسات وكائنات ووراثة. أنت بقيت مصمم برامج!']},
+  Q('إيه الناتج؟',['Rex','Dog','name','Error'],0,'class Dog:\n    def __init__(self, name):\n        self.name = name\nd = Dog("Rex")\nprint(d.name)'),
+  Q('إيه الناتج؟',['Woof','...','Error','None'],0,'class A:\n    def s(self): return "..."\nclass B(A):\n    def s(self): return "Woof"\nprint(B().s())'),
+  {t:'blank',q:'كمّل عشان الكلاس يرث من Animal',code:'class Dog(___):\n    pass',opts:['Animal','self','def'],a:0},
+  Q('الدالة اللي بتشتغل أول ما نعمل كائن؟',['__init__','speak','self','class'],0,null,true)
+ ]}
+]});
 
 /* ---------- الحالة والحفظ ---------- */
 const KEY='pyquest.v1';
@@ -284,7 +350,7 @@ function home(){
     });
     h+='</div>';
   });
-  const bd=[['b1','🥉 بطل الوحدة 1'],['b2','🥈 بطل الوحدة 2'],['b3','🥇 بطل الوحدة 3'],['b4','🏅 بطل الوحدة 4'],['l9','🎮 صانع ألعاب'],['l12','✊ حجر ورقة مقص'],['l13','🧠 صانع الكويز']];
+  const bd=[['b1','🥉 بطل الوحدة 1'],['b2','🥈 بطل الوحدة 2'],['b3','🥇 بطل الوحدة 3'],['b4','🏅 بطل الوحدة 4'],['l9','🎮 صانع ألعاب'],['l12','✊ حجر ورقة مقص'],['l13','🧠 صانع الكويز'],['b5','🏅 بطل الوحدة 5'],['l16','🗺️ مغامر'],['b6','🏅 مصمم كلاسات'],['l21','🥊 صانع معارك']];
   h+=`<div class="badges">${bd.map(b=>`<span class="badge ${S.done[b[0]]?'':'off'}">${b[1]}</span>`).join('')}</div><div class="wm">كمّل كل يوم عشان الـ 🔥 يكبر</div></div>`;
   app.innerHTML=h;window.scrollTo(0,0);
 }
