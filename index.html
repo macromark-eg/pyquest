@@ -311,9 +311,16 @@ UNITS.push({id:'u6',cls:'u2',title:'الوحدة 6: الكلاسات (OOP)',sub:
 /* ---------- الحالة والحفظ ---------- */
 const KEY='pyquest.v1';
 let S;
-try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+const Store={
+ ck(){const m=document.cookie.match(new RegExp('(?:^|; )'+KEY.replace('.','\\.')+'=([^;]*)'));return m?decodeURIComponent(m[1]):null},
+ load(){const c=[];try{c.push(localStorage.getItem(KEY))}catch(e){}try{c.push(this.ck())}catch(e){}try{if(window.name.indexOf(KEY+'=')===0)c.push(window.name.slice(KEY.length+1))}catch(e){}
+  let best=null;c.forEach(v=>{try{const o=JSON.parse(v);if(o&&typeof o==='object'&&(!best||(o.t||0)>(best.t||0)))best=o}catch(e){}});return best},
+ set(s){let ok=false;try{localStorage.setItem(KEY,s);ok=localStorage.getItem(KEY)===s}catch(e){}
+  try{document.cookie=KEY+'='+encodeURIComponent(s)+';max-age=31536000;path=/;SameSite=Lax';if(this.ck()===s)ok=true}catch(e){}
+  try{window.name=KEY+'='+s}catch(e){}return ok}};
+S=Store.load()||{};
 S.xp=S.xp||0;S.done=S.done||{};S.streak=S.streak||0;S.last=S.last||'';if(S.snd===undefined)S.snd=true;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){S.t=Date.now();window.__noStore=!Store.set(JSON.stringify(S))}
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const flat=UNITS.flatMap(u=>u.lessons);
@@ -466,7 +473,13 @@ async function runCode(){
     ranOk=false;lastOut=buf;
   }
 }
-home();
+/* ---- حفظ التقدم والاستكمال بعد التحديث ---- */
+const _home=home;home=function(){S.cur=null;save();_home();if(window.__noStore&&!document.getElementById('nostore'))app.insertAdjacentHTML('afterbegin','<div id="nostore" style="background:#fff3cd;color:#664d03;padding:10px 14px;font-size:14px;line-height:1.6;border-bottom:1px solid #e0c36a">⚠️ المتصفح ده مش بيحفظ التقدم (يمكن وضع خصوصية أو متصفح داخل تطبيق). افتح الرابط في Chrome عشان التقدم يتحفظ.</div>')};
+const _render=render;render=function(){S.cur={id:L.id,step:step,xp:xpGain};save();_render()};
+const _finish=finish;finish=function(){S.cur=null;_finish()};
+(function(){const c=S.cur;if(c&&c.id){const l=flat.find(x=>x.id===c.id);if(l&&!S.done[l.id]&&c.step<l.steps.length){L=l;step=c.step;xpGain=c.xp||0;hearts=3;if(l.steps.some(s=>s.t==='run'))loadPy().catch(()=>{});render();window.__resumed=true}}})();
+
+if(!window.__resumed)home();
 </script>
 </body>
 </html>
