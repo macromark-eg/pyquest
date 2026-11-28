@@ -474,10 +474,11 @@ async function runCode(){
   }
 }
 /* ---- حفظ التقدم والاستكمال بعد التحديث ---- */
-const _home=home;home=function(){S.cur=null;save();_home();if(window.__noStore&&!document.getElementById('nostore'))app.insertAdjacentHTML('afterbegin','<div id="nostore" style="background:#fff3cd;color:#664d03;padding:10px 14px;font-size:14px;line-height:1.6;border-bottom:1px solid #e0c36a">⚠️ المتصفح ده مش بيحفظ التقدم (يمكن وضع خصوصية أو متصفح داخل تطبيق). افتح الرابط في Chrome عشان التقدم يتحفظ.</div>')};
-const _render=render;render=function(){S.cur={id:L.id,step:step,xp:xpGain};save();_render()};
+const _home=home;home=function(){if(S.cur){S.cur.open=false}save();_home();if(window.__noStore&&!document.getElementById('nostore'))app.insertAdjacentHTML('afterbegin','<div id="nostore" style="background:#fff3cd;color:#664d03;padding:10px 14px;font-size:14px;line-height:1.6;border-bottom:1px solid #e0c36a">⚠️ المتصفح ده مش بيحفظ التقدم (يمكن وضع خصوصية أو متصفح داخل تطبيق). افتح الرابط في Chrome عشان التقدم يتحفظ.</div>')};
+const _render=render;render=function(){S.cur={id:L.id,step:step,xp:xpGain,open:true};save();_render()};
+startLesson=function(id){const c=S.cur;L=flat.find(l=>l.id===id);const rs=!!(c&&c.id===id&&!S.done[id]&&c.step>0&&c.step<L.steps.length);step=rs?c.step:0;xpGain=rs?(c.xp||0):0;hearts=3;if(L.steps.some(s=>s.t==='run'))loadPy().catch(()=>{});render()};
 const _finish=finish;finish=function(){S.cur=null;_finish()};
-(function(){const c=S.cur;if(c&&c.id){const l=flat.find(x=>x.id===c.id);if(l&&!S.done[l.id]&&c.step<l.steps.length){L=l;step=c.step;xpGain=c.xp||0;hearts=3;if(l.steps.some(s=>s.t==='run'))loadPy().catch(()=>{});render();window.__resumed=true}}})();
+(function(){const c=S.cur;if(c&&c.id){const l=flat.find(x=>x.id===c.id);if(c.open&&l&&!S.done[l.id]&&c.step<l.steps.length){L=l;step=c.step;xpGain=c.xp||0;hearts=3;if(l.steps.some(s=>s.t==='run'))loadPy().catch(()=>{});render();window.__resumed=true}}})();
 
 if(!window.__resumed)home();
 </script>
