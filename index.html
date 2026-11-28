@@ -95,7 +95,7 @@ textarea.ed{width:100%;direction:ltr;text-align:left;min-height:170px;background
 .cf{position:fixed;top:-30px;font-size:26px;z-index:20;animation:fall 2.4s linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
 .wm{font-size:13px;color:var(--mute);text-align:center;padding:10px}
-</style>
+.gwrap{margin-top:12px;text-align:center}#cv{width:100%;max-width:340px;aspect-ratio:1;border-radius:12px;border:3px solid #334155;background:#f1f5f9;touch-action:none}.dpad{display:flex;gap:8px;justify-content:center;margin-top:8px;direction:ltr}.dpad button{width:56px;height:56px;border-radius:14px;border:none;border-bottom:4px solid #334155;background:#475569;color:#fff;font-size:22px;touch-action:none;user-select:none;-webkit-user-select:none}.dpad button.on{background:#0ea5e9;transform:translateY(2px)}.unit.u6{background:#0e7490;box-shadow:0 5px 0 #155e75}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -307,6 +307,113 @@ UNITS.push({id:'u6',cls:'u2',title:'الوحدة 6: الكلاسات (OOP)',sub:
   Q('الدالة اللي بتشتغل أول ما نعمل كائن؟',['__init__','speak','self','class'],0,null,true)
  ]}
 ]});
+const GS=(o,k)=>{const m=o.match(new RegExp('\\b'+k+'=(\\d+)'));return m?+m[1]:0};
+const GT=o=>{const m=o.match(/text=([^\]]*)/);return m?m[1]:''};
+const HIT=`def hit(ax, ay, aw, ah, bx, by, bw, bh):
+    return ax < bx + bw and ax + aw > bx and ay < by + bh and ay + ah > by
+`;
+UNITS.push({id:'u7',cls:'u5',title:'الوحدة 7: ارسم وحرّك بالكود',sub:'أول خطوات صناعة الألعاب',lessons:[
+ {id:'l22',icon:'🎨',title:'اللوحة: ارسم بالكود',steps:[
+  {t:'teach',e:'🎨',h:'عندك لوحة رسم!',p:['هنستخدم وحدة اسمها <code>game</code>. اللوحة مربعة 300×300. المكان بنحدده بـ <b>x</b> (يمين) و<b>y</b> (لتحت)، والنقطة (0, 0) في <b>الركن اللي فوق على الشمال</b>.','الأوامر: <code>game.rect(x, y, عرض, طول, لون)</code> للمربعات، و<code>game.circle(x, y, نصف_القطر, لون)</code> للدواير، و<code>game.text(كلام, x, y)</code> للكتابة.'],code:`import game
+game.clear("white")
+game.rect(50, 50, 100, 60, "red")
+game.circle(200, 200, 40, "blue")
+game.text("Hello", 100, 20)`},
+  Q('فين النقطة (0, 0) على اللوحة؟',['الركن اللي فوق على الشمال','النص','الركن اللي تحت على اليمين','الركن اللي تحت على الشمال'],0),
+  Q('لو زوّدت قيمة y، المربع بيتحرك فين؟',['لتحت','لفوق','يمين','مبيتحركش'],0),
+  {t:'run',game:1,q:'ارسم مربع أخضر في المكان (100, 100) عرضه وطوله 50',starter:'import game\ngame.clear("white")\n',hint:'game.rect(100, 100, 50, 50, "green")',sol:'import game\ngame.clear("white")\ngame.rect(100, 100, 50, 50, "green")',inp:[],check:(c,o)=>GS(o,'rects')>=1&&/green/.test(c)},
+  {t:'run',game:1,q:'ارسم بيت: مربع للحيطة، ودايرة صفرا للشمس، وكلمة My House مكتوبة',starter:'import game\ngame.clear("lightblue")\n',hint:'game.rect(90, 150, 120, 100, "orange")\ngame.circle(250, 50, 30, "yellow")\ngame.text("My House", 90, 120)',sol:'import game\ngame.clear("lightblue")\ngame.rect(90, 150, 120, 100, "orange")\ngame.circle(250, 50, 30, "yellow")\ngame.text("My House", 90, 120)',inp:[],check:(c,o)=>GS(o,'rects')>=1&&GS(o,'circles')>=1&&/My House/.test(GT(o))}
+ ]},
+ {id:'l23',icon:'🏃',title:'الحركة: خلّي الشكل يتحرك',steps:[
+  {t:'teach',e:'🏃',h:'الألعاب = رسم متكرر',p:['الحركة بتتعمل برسم الشكل 30 مرة في الثانية، وكل مرة في مكان أبعد شوية. دالة <code>update</code> بتتنفذ كل مرة، و<code>game.run(update)</code> بتشغّلها.','لازم نكتب <code>global x</code> جوه الدالة عشان نغيّر المتغير اللي برا.'],code:`import game
+x = 0
+def update():
+    global x
+    game.clear("white")
+    game.rect(x, 130, 40, 40, "red")
+    x = x + 3
+game.run(update)`},
+  Q('إيه اللي بيخلي المربع يتحرك لليمين؟',['x = x + 3','game.clear("white")','import game','global x'],0),
+  Q('عشان أخلّيه أسرع أعمل إيه؟',['أزوّد الرقم اللي بنزوّده على x','أمسح الدالة','أغيّر اللون','أكتب import تاني'],0),
+  {t:'run',game:1,q:'خلّي دايرة زرقا تنزل لتحت: ابدأ بـ y = 0 وزوّد y بمقدار 4 في كل مرة',starter:'import game\ny = 0\ndef update():\n    global y\n    game.clear("white")\n    \ngame.run(update)',hint:'    game.circle(150, y, 20, "blue")\n    y = y + 4',sol:'import game\ny = 0\ndef update():\n    global y\n    game.clear("white")\n    game.circle(150, y, 20, "blue")\n    y = y + 4\ngame.run(update)',inp:[],check:(c,o)=>GS(o,'frames')>=10&&GS(o,'circles')>=1&&GS(o,'dy')>=20&&/y\s*=\s*y\s*\+/.test(c)},
+  {t:'run',game:1,q:'خلّي المربع يرتد: لو x عدّى 260 أو بقى أقل من 0، اقلب السرعة (speed = -speed)',starter:'import game\nx = 100\nspeed = 5\ndef update():\n    global x, speed\n    game.clear("white")\n    game.rect(x, 130, 40, 40, "red")\n    x = x + speed\n    \ngame.run(update)',hint:'    if x > 260 or x < 0:\n        speed = -speed',sol:'import game\nx = 100\nspeed = 5\ndef update():\n    global x, speed\n    game.clear("white")\n    game.rect(x, 130, 40, 40, "red")\n    x = x + speed\n    if x > 260 or x < 0:\n        speed = -speed\ngame.run(update)',inp:[],check:(c,o)=>GS(o,'frames')>=10&&GS(o,'dx')>=30&&/-\s*speed|speed\s*\*\s*-1/.test(c)&&/if\s/.test(c)}
+ ]},
+ {id:'l24',icon:'🕹️',title:'التحكم: حرّك اللاعب بالأزرار',steps:[
+  {t:'teach',e:'🕹️',h:'اللاعب هو اللي بيتحكم',p:['<code>game.key("left")</code> بترجّع True لو اللاعب ضاغط السهم الشمال. على الموبايل بتضغط أزرار الشاشة تحت اللوحة، وعلى الكمبيوتر الأسهم أو A D W S.','نكتب <code>if game.key("left"):</code> ونغيّر x.'],code:`import game
+x = 130
+def update():
+    global x
+    game.clear("white")
+    if game.key("left"):
+        x = x - 5
+    if game.key("right"):
+        x = x + 5
+    game.rect(x, 250, 40, 20, "green")
+game.run(update)`},
+  Q('إيه اللي بتعمله game.key("right")؟',['بترجّع True لو الزرار اليمين مضغوط','بتحرك الشكل لوحدها','بتمسح اللوحة','بتطبع كلمة'],0),
+  {t:'run',game:1,press:['right'],q:'ضيف حركة لفوق ولتحت كمان (up و down) وخلّي اللاعب مربع أزرق',starter:'import game\nx = 130\ny = 130\ndef update():\n    global x, y\n    game.clear("white")\n    if game.key("left"):\n        x = x - 5\n    if game.key("right"):\n        x = x + 5\n    \n    game.rect(x, y, 30, 30, "blue")\ngame.run(update)',hint:'    if game.key("up"):\n        y = y - 5\n    if game.key("down"):\n        y = y + 5',sol:'import game\nx = 130\ny = 130\ndef update():\n    global x, y\n    game.clear("white")\n    if game.key("left"):\n        x = x - 5\n    if game.key("right"):\n        x = x + 5\n    if game.key("up"):\n        y = y - 5\n    if game.key("down"):\n        y = y + 5\n    game.rect(x, y, 30, 30, "blue")\ngame.run(update)',inp:[],check:(c,o)=>/key\(["\']up["\']\)/.test(c)&&/key\(["\']down["\']\)/.test(c)&&GS(o,'rects')>=1},
+  {t:'run',game:1,press:['right'],q:'امنع اللاعب يطلع بره اللوحة: لو x بقى أقل من 0 خلّيه 0، ولو أكبر من 260 خلّيه 260',starter:'import game\nx = 130\ndef update():\n    global x\n    game.clear("white")\n    if game.key("left"):\n        x = x - 6\n    if game.key("right"):\n        x = x + 6\n    \n    game.rect(x, 250, 40, 20, "green")\ngame.run(update)',hint:'    if x < 0:\n        x = 0\n    if x > 260:\n        x = 260',sol:'import game\nx = 130\ndef update():\n    global x\n    game.clear("white")\n    if game.key("left"):\n        x = x - 6\n    if game.key("right"):\n        x = x + 6\n    if x < 0:\n        x = 0\n    if x > 260:\n        x = 260\n    game.rect(x, 250, 40, 20, "green")\ngame.run(update)',inp:[],check:(c,o)=>/x\s*<\s*0/.test(c)&&/x\s*>\s*2\d\d/.test(c)&&GS(o,'rects')>=1}
+ ]},
+ {id:'l25',icon:'💥',title:'التصادم والنقط',steps:[
+  {t:'teach',e:'💥',h:'إزاي نعرف إنهم اتلمسوا؟',p:['الدالة <code>hit</code> بتاخد مكان ومقاس شكلين وترجّع True لو متداخلين. مش لازم تحفظها، بس افهم إنها بتقارن الحدود.','لما اللاعب يلمس العملة نزوّد <code>score</code> ونحط العملة في مكان جديد عشوائي بـ <code>random.randint</code>.'],code:HIT+`
+if hit(0, 0, 50, 50, 40, 40, 50, 50):
+    print("touching!")`},
+  Q('hit(...) بترجّع إيه لما الشكلين متلامسين؟',['True','False','0','None'],0),
+  {t:'run',game:1,q:'كمّل اللعبة: لو اللاعب لمس العملة زوّد score بواحد، وحرّك العملة لمكان عشوائي جديد على x',starter:'import game, random\n'+HIT+'x = 130\ncx = random.randint(0, 270)\ncy = 250\nscore = 0\ndef update():\n    global x, cx, score\n    game.clear("white")\n    if game.key("left"):\n        x = x - 6\n    if game.key("right"):\n        x = x + 6\n    game.rect(x, 250, 40, 20, "green")\n    game.circle(cx + 10, cy + 10, 10, "gold")\n    \n    game.text("Score: " + str(score), 10, 10)\ngame.run(update)',hint:'    if hit(x, 250, 40, 20, cx, cy, 20, 20):\n        score = score + 1\n        cx = random.randint(0, 270)',sol:'import game, random\n'+HIT+'x = 130\ncx = random.randint(0, 270)\ncy = 250\nscore = 0\ndef update():\n    global x, cx, score\n    game.clear("white")\n    if game.key("left"):\n        x = x - 6\n    if game.key("right"):\n        x = x + 6\n    game.rect(x, 250, 40, 20, "green")\n    game.circle(cx + 10, cy + 10, 10, "gold")\n    if hit(x, 250, 40, 20, cx, cy, 20, 20):\n        score = score + 1\n        cx = random.randint(0, 270)\n    game.text("Score: " + str(score), 10, 10)\ngame.run(update)',inp:[],check:(c,o)=>/if\s+hit\(/.test(c)&&/score\s*=\s*score\s*\+\s*1/.test(c)&&/Score/.test(GT(o))&&GS(o,'frames')>=5}
+ ]},
+ {id:'b7',icon:'🏆',boss:1,title:'تحدي الوحدة 7',steps:[
+  {t:'teach',e:'🏆',h:'تحدي الرسم والحركة',p:['رسم وحركة وتحكم وتصادم. جاهز؟']},
+  Q('إيه اللي بتعمله game.run(update)؟',['بتشغّل update مرات كتير في الثانية','بتقفل اللعبة','بتمسح الكود','بتغيّر اللون'],0),
+  Q('عشان نغيّر متغير برا الدالة من جواها نكتب؟',['global','import','def','print'],0,null,true),
+  {t:'blank',q:'كمّل عشان اللاعب يتحرك شمال',code:'if game.key("___"):\n    x = x - 5',opts:['left','up','space'],a:0},
+  Q('لو عايز الشكل ينزل لتحت، أي متغير أزوّد؟',['y','x','score','speed2'],0,null,true),
+  Q('الدالة اللي بتعرف الشكلين اتلمسوا؟',['hit','rect','text','clear'],0,null,true)
+ ]}
+]});
+UNITS.push({id:'u8',cls:'u6',title:'الوحدة 8: اصنع ألعابك',sub:'ألعاب كاملة وتصميم لعبتك',lessons:[
+ {id:'l26',icon:'⭐',title:'لعبة: صائد النجوم',steps:[
+  {t:'teach',e:'⭐',h:'نجمة بتنزل وانت بتصطادها',p:['اللعبة: نجمة بتنزل من فوق، واللاعب يمسكها بالسلة. لو النجمة عدّت الأرض من غير ما تتمسك، بتخسر روح. لو الأرواح خلصت، تظهر Game Over.','هنكتب اللعبة على مراحل صغيرة.']},
+  Q('إيه اللي المفروض يحصل لما النجمة تعدّي الأرض؟',['ننقص روح ونرجّعها لفوق','نمسح اللعبة','ننقص السرعة','مفيش حاجة'],0),
+  {t:'run',game:1,q:'خلّي النجمة (دايرة صفرا) تنزل، ولما y يعدّي 300 رجّعها لـ 0 في مكان x عشوائي',starter:'import game, random\nsx = random.randint(20, 280)\nsy = 0\ndef update():\n    global sx, sy\n    game.clear("navy")\n    game.circle(sx, sy, 12, "yellow")\n    sy = sy + 4\n    \ngame.run(update)',hint:'    if sy > 300:\n        sy = 0\n        sx = random.randint(20, 280)',sol:'import game, random\nsx = random.randint(20, 280)\nsy = 0\ndef update():\n    global sx, sy\n    game.clear("navy")\n    game.circle(sx, sy, 12, "yellow")\n    sy = sy + 4\n    if sy > 300:\n        sy = 0\n        sx = random.randint(20, 280)\ngame.run(update)',inp:[],check:(c,o)=>GS(o,'circles')>=1&&GS(o,'dy')>=20&&/if\s+sy\s*>/.test(c)},
+  {t:'run',game:1,q:'اللعبة الكاملة: لو السلة لمست النجمة زوّد score، ولو النجمة عدّت الأرض نقّص lives، ولو lives بقت 0 اكتب Game Over',starter:'import game, random\n'+HIT+'px = 130\nsx = random.randint(20, 280)\nsy = 0\nscore = 0\nlives = 3\ndef update():\n    global px, sx, sy, score, lives\n    game.clear("navy")\n    if lives <= 0:\n        game.text("Game Over", 80, 130, "white", 30)\n        return\n    if game.key("left"):\n        px = px - 6\n    if game.key("right"):\n        px = px + 6\n    game.rect(px, 270, 50, 20, "orange")\n    game.circle(sx, sy, 12, "yellow")\n    sy = sy + 4\n    \n    game.text("Score: " + str(score) + "  Lives: " + str(lives), 10, 10, "white", 16)\ngame.run(update)',hint:'    if hit(px, 270, 50, 20, sx - 12, sy - 12, 24, 24):\n        score = score + 1\n        sy = 0\n        sx = random.randint(20, 280)\n    elif sy > 300:\n        lives = lives - 1\n        sy = 0\n        sx = random.randint(20, 280)',sol:'import game, random\n'+HIT+'px = 130\nsx = random.randint(20, 280)\nsy = 0\nscore = 0\nlives = 3\ndef update():\n    global px, sx, sy, score, lives\n    game.clear("navy")\n    if lives <= 0:\n        game.text("Game Over", 80, 130, "white", 30)\n        return\n    if game.key("left"):\n        px = px - 6\n    if game.key("right"):\n        px = px + 6\n    game.rect(px, 270, 50, 20, "orange")\n    game.circle(sx, sy, 12, "yellow")\n    sy = sy + 4\n    if hit(px, 270, 50, 20, sx - 12, sy - 12, 24, 24):\n        score = score + 1\n        sy = 0\n        sx = random.randint(20, 280)\n    elif sy > 300:\n        lives = lives - 1\n        sy = 0\n        sx = random.randint(20, 280)\n    game.text("Score: " + str(score) + "  Lives: " + str(lives), 10, 10, "white", 16)\ngame.run(update)',inp:[],check:(c,o)=>/if\s+hit\(/.test(c)&&/score\s*=\s*score\s*\+\s*1/.test(c)&&/lives\s*=\s*lives\s*-\s*1/.test(c)&&/Score/.test(GT(o))&&GS(o,'frames')>=5}
+ ]},
+ {id:'l27',icon:'👾',title:'لعبة: اهرب من الأعداء (كلاسات)',steps:[
+  {t:'teach',e:'👾',h:'كل عدو = كائن من كلاس',p:['بدل ما نكتب متغيرات لكل عدو، نعمل كلاس <code>Enemy</code> فيه مكانه وسرعته ودالتين: <code>move</code> و<code>draw</code>. وبعدين نعمل قايمة أعداء ونلف عليهم بـ <code>for</code>.'],code:`class Enemy:
+    def __init__(self, x, y, speed):
+        self.x = x
+        self.y = y
+        self.speed = speed
+    def move(self):
+        self.x = self.x + self.speed
+        if self.x > 270 or self.x < 0:
+            self.speed = -self.speed
+    def draw(self):
+        game.rect(self.x, self.y, 30, 30, "red")`},
+  Q('إيه فايدة الكلاس Enemy؟',['نعمل كذا عدو بنفس الكود','يسرّع اللعبة','يرسم الخلفية','يحفظ النقط'],0),
+  {t:'run',game:1,q:'اعمل قايمة enemies فيها 3 أعداء بأماكن وسرعات مختلفة، وارسمهم وحرّكهم بحلقة for',starter:'import game\nclass Enemy:\n    def __init__(self, x, y, speed):\n        self.x = x\n        self.y = y\n        self.speed = speed\n    def move(self):\n        self.x = self.x + self.speed\n        if self.x > 270 or self.x < 0:\n            self.speed = -self.speed\n    def draw(self):\n        game.rect(self.x, self.y, 30, 30, "red")\n\n',hint:'enemies = [Enemy(0, 50, 3), Enemy(100, 130, 5), Enemy(200, 210, 4)]\ndef update():\n    game.clear("white")\n    for e in enemies:\n        e.move()\n        e.draw()\ngame.run(update)',sol:'import game\nclass Enemy:\n    def __init__(self, x, y, speed):\n        self.x = x\n        self.y = y\n        self.speed = speed\n    def move(self):\n        self.x = self.x + self.speed\n        if self.x > 270 or self.x < 0:\n            self.speed = -self.speed\n    def draw(self):\n        game.rect(self.x, self.y, 30, 30, "red")\n\nenemies = [Enemy(0, 50, 3), Enemy(100, 130, 5), Enemy(200, 210, 4)]\ndef update():\n    game.clear("white")\n    for e in enemies:\n        e.move()\n        e.draw()\ngame.run(update)',inp:[],check:(c,o)=>GS(o,'rects')>=3&&/for\s+\w+\s+in\s+enemies/.test(c)&&GS(o,'dx')>=10},
+  {t:'run',game:1,q:'ضيف لاعب بالأزرار، ولو أي عدو لمسه اكتب Game Over ووقّف الحركة',starter:'import game\n'+HIT+'class Enemy:\n    def __init__(self, x, y, speed):\n        self.x = x\n        self.y = y\n        self.speed = speed\n    def move(self):\n        self.x = self.x + self.speed\n        if self.x > 270 or self.x < 0:\n            self.speed = -self.speed\n    def draw(self):\n        game.rect(self.x, self.y, 30, 30, "red")\n\nenemies = [Enemy(0, 80, 3), Enemy(100, 160, 5)]\npx = 135\npy = 250\nover = False\ndef update():\n    global px, py, over\n    game.clear("white")\n    if over:\n        game.text("Game Over", 80, 130, "black", 30)\n        return\n    if game.key("left"):\n        px = px - 5\n    if game.key("right"):\n        px = px + 5\n    if game.key("up"):\n        py = py - 5\n    if game.key("down"):\n        py = py + 5\n    game.rect(px, py, 30, 30, "green")\n    for e in enemies:\n        e.move()\n        e.draw()\n        \ngame.run(update)',hint:'        if hit(px, py, 30, 30, e.x, e.y, 30, 30):\n            over = True',sol:'import game\n'+HIT+'class Enemy:\n    def __init__(self, x, y, speed):\n        self.x = x\n        self.y = y\n        self.speed = speed\n    def move(self):\n        self.x = self.x + self.speed\n        if self.x > 270 or self.x < 0:\n            self.speed = -self.speed\n    def draw(self):\n        game.rect(self.x, self.y, 30, 30, "red")\n\nenemies = [Enemy(0, 80, 3), Enemy(100, 160, 5)]\npx = 135\npy = 250\nover = False\ndef update():\n    global px, py, over\n    game.clear("white")\n    if over:\n        game.text("Game Over", 80, 130, "black", 30)\n        return\n    if game.key("left"):\n        px = px - 5\n    if game.key("right"):\n        px = px + 5\n    if game.key("up"):\n        py = py - 5\n    if game.key("down"):\n        py = py + 5\n    game.rect(px, py, 30, 30, "green")\n    for e in enemies:\n        e.move()\n        e.draw()\n        if hit(px, py, 30, 30, e.x, e.y, 30, 30):\n            over = True\ngame.run(update)',inp:[],check:(c,o)=>/if\s+hit\(/.test(c)&&/over\s*=\s*True/.test(c)&&/Game Over/.test(c)&&GS(o,'rects')>=3}
+ ]},
+ {id:'l28',icon:'🏓',title:'لعبة: بونج',steps:[
+  {t:'teach',e:'🏓',h:'كورة بترتد',p:['الكورة ليها سرعة أفقية <code>vx</code> ورأسية <code>vy</code>. لما تخبط في حيطة نقلب السرعة المناسبة: <code>vx = -vx</code> أو <code>vy = -vy</code>.']},
+  Q('لو الكورة خبطت الحيطة اليمين، أقلب إيه؟',['vx','vy','score','lives'],0,null,true),
+  {t:'run',game:1,q:'خلّي الكورة ترتد من الحيطان الشمال واليمين والسقف (لما x أقل من 10 أو أكبر من 290 اقلب vx، ولما y أقل من 10 اقلب vy)',starter:'import game\nbx = 150\nby = 150\nvx = 4\nvy = 3\ndef update():\n    global bx, by, vx, vy\n    game.clear("black")\n    game.circle(bx, by, 10, "white")\n    bx = bx + vx\n    by = by + vy\n    \ngame.run(update)',hint:'    if bx < 10 or bx > 290:\n        vx = -vx\n    if by < 10:\n        vy = -vy',sol:'import game\nbx = 150\nby = 150\nvx = 4\nvy = 3\ndef update():\n    global bx, by, vx, vy\n    game.clear("black")\n    game.circle(bx, by, 10, "white")\n    bx = bx + vx\n    by = by + vy\n    if bx < 10 or bx > 290:\n        vx = -vx\n    if by < 10:\n        vy = -vy\ngame.run(update)',inp:[],check:(c,o)=>/vx\s*=\s*-\s*vx/.test(c)&&/vy\s*=\s*-\s*vy/.test(c)&&GS(o,'dx')>=20&&GS(o,'dy')>=20},
+  {t:'run',game:1,q:'اللعبة كاملة: مضرب بالأزرار، الكورة ترتد منه وتزوّد score، ولو نزلت تحت الأرض اكتب Game Over',starter:'import game\n'+HIT+'bx = 150\nby = 100\nvx = 4\nvy = 4\npx = 120\nscore = 0\nover = False\ndef update():\n    global bx, by, vx, vy, px, score, over\n    game.clear("black")\n    if over:\n        game.text("Game Over", 80, 130, "white", 30)\n        return\n    if game.key("left"):\n        px = px - 7\n    if game.key("right"):\n        px = px + 7\n    game.rect(px, 270, 70, 12, "cyan")\n    game.circle(bx, by, 10, "white")\n    bx = bx + vx\n    by = by + vy\n    if bx < 10 or bx > 290:\n        vx = -vx\n    if by < 10:\n        vy = -vy\n    \n    game.text("Score: " + str(score), 10, 10, "white", 16)\ngame.run(update)',hint:'    if hit(px, 270, 70, 12, bx - 10, by - 10, 20, 20) and vy > 0:\n        vy = -vy\n        score = score + 1\n    if by > 300:\n        over = True',sol:'import game\n'+HIT+'bx = 150\nby = 100\nvx = 4\nvy = 4\npx = 120\nscore = 0\nover = False\ndef update():\n    global bx, by, vx, vy, px, score, over\n    game.clear("black")\n    if over:\n        game.text("Game Over", 80, 130, "white", 30)\n        return\n    if game.key("left"):\n        px = px - 7\n    if game.key("right"):\n        px = px + 7\n    game.rect(px, 270, 70, 12, "cyan")\n    game.circle(bx, by, 10, "white")\n    bx = bx + vx\n    by = by + vy\n    if bx < 10 or bx > 290:\n        vx = -vx\n    if by < 10:\n        vy = -vy\n    if hit(px, 270, 70, 12, bx - 10, by - 10, 20, 20) and vy > 0:\n        vy = -vy\n        score = score + 1\n    if by > 300:\n        over = True\n    game.text("Score: " + str(score), 10, 10, "white", 16)\ngame.run(update)',inp:[],check:(c,o)=>/hit\(/.test(c.split('def update')[1]||'')&&/over\s*=\s*True/.test(c)&&/score\s*=\s*score\s*\+\s*1/.test(c)&&/Score/.test(GT(o))}
+ ]},
+ {id:'l29',icon:'🎮',title:'مشروعك: صمّم لعبتك',steps:[
+  {t:'teach',e:'🎮',h:'دلوقتي دورك مصمم الألعاب',p:['المصمم بيفكر قبل ما يكتب: <b>1)</b> مين اللاعب؟ <b>2)</b> إيه الهدف؟ <b>3)</b> إيه اللي بيخسّر؟ <b>4)</b> إزاي النقط بتزيد؟','لعبتك لازم تحتوي على: كلاس، تحكم بالأزرار، تصادم بـ hit، نقط Score، وGame Over أو You Win.']},
+  Q('إيه أول حاجة المصمم يعملها؟',['يفكّر في الفكرة والهدف','يكتب الكود فورا','يغيّر الألوان','يمسح اللعبة'],0),
+  {t:'run',game:1,press:['right'],q:'مشروع: عدّل اللعبة دي لفكرتك (غيّر الألوان والأشكال والأسماء). لازم تفضل فيها: كلاس، تحكم بالأزرار، hit، Score، وGame Over أو You Win',starter:'import game, random\n'+HIT+'class Coin:\n    def __init__(self):\n        self.x = random.randint(0, 270)\n        self.y = 0\n        self.speed = random.randint(2, 5)\n    def move(self):\n        self.y = self.y + self.speed\n    def draw(self):\n        game.circle(self.x + 10, self.y + 10, 10, "gold")\n\nplayer = 130\ncoins = [Coin(), Coin()]\nscore = 0\nmissed = 0\ndef update():\n    global player, score, missed\n    game.clear("white")\n    if missed >= 5:\n        game.text("Game Over", 80, 130, "black", 30)\n        return\n    if score >= 10:\n        game.text("You Win!", 90, 130, "green", 30)\n        return\n    if game.key("left"):\n        player = player - 6\n    if game.key("right"):\n        player = player + 6\n    game.rect(player, 260, 50, 20, "green")\n    for i in range(len(coins)):\n        c = coins[i]\n        c.move()\n        c.draw()\n        if hit(player, 260, 50, 20, c.x, c.y, 20, 20):\n            score = score + 1\n            coins[i] = Coin()\n        elif c.y > 300:\n            missed = missed + 1\n            coins[i] = Coin()\n    game.text("Score: " + str(score) + "  Missed: " + str(missed), 10, 10, "black", 16)\ngame.run(update)',hint:'غيّر في الكود: لون العملة، سرعتها، عدد العملات في القايمة، رقم الفوز، أو اعمل كلاس تاني (Bomb) لو لمسه اللاعب يخسر.',sol:'import game, random\n'+HIT+'class Coin:\n    def __init__(self):\n        self.x = random.randint(0, 270)\n        self.y = 0\n        self.speed = random.randint(2, 5)\n    def move(self):\n        self.y = self.y + self.speed\n    def draw(self):\n        game.circle(self.x + 10, self.y + 10, 10, "gold")\n\nplayer = 130\ncoins = [Coin(), Coin()]\nscore = 0\nmissed = 0\ndef update():\n    global player, score, missed\n    game.clear("white")\n    if missed >= 5:\n        game.text("Game Over", 80, 130, "black", 30)\n        return\n    if score >= 10:\n        game.text("You Win!", 90, 130, "green", 30)\n        return\n    if game.key("left"):\n        player = player - 6\n    if game.key("right"):\n        player = player + 6\n    game.rect(player, 260, 50, 20, "green")\n    for i in range(len(coins)):\n        c = coins[i]\n        c.move()\n        c.draw()\n        if hit(player, 260, 50, 20, c.x, c.y, 20, 20):\n            score = score + 1\n            coins[i] = Coin()\n        elif c.y > 300:\n            missed = missed + 1\n            coins[i] = Coin()\n    game.text("Score: " + str(score) + "  Missed: " + str(missed), 10, 10, "black", 16)\ngame.run(update)',inp:[],check:(c,o)=>/class\s+\w+/.test(c)&&/game\.key\(/.test(c)&&/if\s+hit\(/.test(c)&&/Score/.test(GT(o))&&/Game Over|You Win/.test(c)&&GS(o,'frames')>=5},
+  {t:'run',game:1,press:['right'],q:'تطوير: خلّي اللعبة أصعب كل ما النقط تزيد (مثلا اعمل speed يزيد مع score). اكتب الكود وشغّله. لازم تستخدم score جوه حساب السرعة',starter:'import game, random\n'+HIT+'player = 130\nx = random.randint(0, 270)\ny = 0\nscore = 0\ndef update():\n    global player, x, y, score\n    game.clear("white")\n    if game.key("left"):\n        player = player - 6\n    if game.key("right"):\n        player = player + 6\n    game.rect(player, 260, 50, 20, "green")\n    game.circle(x, y, 10, "gold")\n    \n    game.text("Score: " + str(score), 10, 10)\ngame.run(update)',hint:'    speed = 3 + score\n    y = y + speed\n    if hit(player, 260, 50, 20, x - 10, y - 10, 20, 20):\n        score = score + 1\n        y = 0\n        x = random.randint(0, 270)\n    elif y > 300:\n        y = 0',sol:'import game, random\n'+HIT+'player = 130\nx = random.randint(0, 270)\ny = 0\nscore = 0\ndef update():\n    global player, x, y, score\n    game.clear("white")\n    if game.key("left"):\n        player = player - 6\n    if game.key("right"):\n        player = player + 6\n    game.rect(player, 260, 50, 20, "green")\n    game.circle(x, y, 10, "gold")\n    speed = 3 + score\n    y = y + speed\n    if hit(player, 260, 50, 20, x - 10, y - 10, 20, 20):\n        score = score + 1\n        y = 0\n        x = random.randint(0, 270)\n    elif y > 300:\n        y = 0\n    game.text("Score: " + str(score), 10, 10)\ngame.run(update)',inp:[],check:(c,o)=>/speed\s*=[^\n]*score/.test(c)&&/if\s+hit\(/.test(c)&&GS(o,'dy')>=20}
+ ]},
+ {id:'b8',icon:'👑',boss:1,title:'التحدي النهائي: مصمم الألعاب',steps:[
+  {t:'teach',e:'👑',h:'آخر تحدي في الرحلة دي',p:['كلاسات، ألعاب، تصادم، وتصميم. اثبت إنك مصمم ألعاب!']},
+  Q('إيه اللي بيعمله كلاس Enemy في لعبتنا؟',['يمثّل أي عدو بمكانه وسرعته','يغيّر لون اللعبة','يحفظ النقط','يقفل اللعبة'],0),
+  Q('عشان نعمل Game Over لما اللاعب يلمس عدو نستخدم؟',['hit مع if','print بس','import random','def فاضية'],0),
+  {t:'blank',q:'كمّل عشان نعمل عدو جديد',code:'e = ___(0, 50, 3)',opts:['Enemy','self','game'],a:0},
+  Q('لو عايز اللعبة تبقى أصعب مع الوقت أزوّد إيه؟',['السرعة','اسم الملف','حجم الخط بس','مفيش حاجة'],0),
+  Q('أول خطوة في تصميم لعبة؟',['فكرة وهدف واضح','أكتب 100 سطر','أختار الألوان بس','أنسخ لعبة'],0)
+ ]}
+]});
 
 /* ---------- الحالة والحفظ ---------- */
 const KEY='pyquest.v1';
@@ -357,7 +464,7 @@ function home(){
     });
     h+='</div>';
   });
-  const bd=[['b1','🥉 بطل الوحدة 1'],['b2','🥈 بطل الوحدة 2'],['b3','🥇 بطل الوحدة 3'],['b4','🏅 بطل الوحدة 4'],['l9','🎮 صانع ألعاب'],['l12','✊ حجر ورقة مقص'],['l13','🧠 صانع الكويز'],['b5','🏅 بطل الوحدة 5'],['l16','🗺️ مغامر'],['b6','🏅 مصمم كلاسات'],['l21','🥊 صانع معارك']];
+  const bd=[['b1','🥉 بطل الوحدة 1'],['b2','🥈 بطل الوحدة 2'],['b3','🥇 بطل الوحدة 3'],['b4','🏅 بطل الوحدة 4'],['l9','🎮 صانع ألعاب'],['l12','✊ حجر ورقة مقص'],['l13','🧠 صانع الكويز'],['b5','🏅 بطل الوحدة 5'],['l16','🗺️ مغامر'],['b6','🏅 مصمم كلاسات'],['l21','🥊 صانع معارك'],['l23','🏃 بيحرّك'],['l26','⭐ صائد النجوم'],['l28','🏓 بونج'],['b8','👑 مصمم ألعاب']];
   h+=`<div class="badges">${bd.map(b=>`<span class="badge ${S.done[b[0]]?'':'off'}">${b[1]}</span>`).join('')}</div><div class="wm">كمّل كل يوم عشان الـ 🔥 يكبر</div></div>`;
   app.innerHTML=h;window.scrollTo(0,0);
 }
@@ -367,7 +474,7 @@ let L,step,sel,ordered,checked,xpGain,hearts,ranOk=false,lastOut='',fails=0;
 function startLesson(id){L=flat.find(l=>l.id===id);if(L.steps.some(s=>s.t==='run'))loadPy().catch(()=>{});step=0;xpGain=0;hearts=3;render()}
 function heartsTxt(){return '❤️'.repeat(hearts)+'🤍'.repeat(3-hearts)}
 function render(){
-  const s=L.steps[step];sel=null;ordered=[];checked=false;ranOk=false;lastOut='';fails=0;
+  GAME.stop();const s=L.steps[step];sel=null;ordered=[];checked=false;ranOk=false;lastOut='';fails=0;
   let b='';
   if(s.t==='teach'){
     b=`${s.e?`<div class="big-e">${s.e}</div>`:''}<h3>${s.h}</h3>${s.p.map(x=>`<p>${x}</p>`).join('')}${s.code?`<pre>${esc(s.code)}</pre>`:''}`;
@@ -386,6 +493,7 @@ function render(){
   }
   const n=L.steps.length;
   app.innerHTML=`<div class="lesson"><div class="bar"><button class="x" onclick="home()">✕</button><div class="prog"><i style="width:${step/n*100}%"></i></div><span class="hearts">${heartsTxt()}</span></div><div class="body">${b}</div><div class="foot" id="foot"><button class="go" id="go" onclick="onGo()" ${(s.t==='teach'||s.t==='run')?'':'disabled'}>${s.t==='teach'?'يلا':'تحقق'}</button></div></div>`;
+  if(s.game)gameUI();
   if(s.t==='order')document.querySelectorAll('#toks .tok').forEach(el=>el.onclick=()=>tok(el,el.textContent));
   window.scrollTo(0,0);
 }
@@ -400,7 +508,7 @@ function onGo(){
   let ok=false;
   if(s.t==='mcq'||s.t==='blank'){ok=sel===s.a;document.querySelectorAll('.opt,.chip2').forEach((e,j)=>{if(j===s.a)e.classList.add('ok');else if(j===sel)e.classList.add('bad')})}
   else if(s.t==='order'){ok=JSON.stringify(ordered)===JSON.stringify(s.answer)}
-  else if(s.t==='run'){const c=$('#ed').value;ok=!!(ranOk&&s.check(c,lastOut))}
+  else if(s.t==='run'){const c=$('#ed').value;ok=!!(ranOk&&s.check(c,lastOut+(s.game?GAME.stats():'')))}
   checked=true;
   const f=$('#foot');
   if(ok){xpGain+=10;sOk();confetti(14);f.className='foot ok';f.innerHTML=`<div class="msg">${rnd(PRAISE)} +10 XP</div><button class="go" onclick="onGo()">كمّل</button>`}
@@ -422,6 +530,31 @@ function finish(){
   const up=level().name!==before;
   app.innerHTML=`<div class="done-s"><div class="big">${L.boss?'🏆':'🎉'}</div><h2>${L.boss?'كسبت التحدي!':'خلّصت الدرس!'}</h2><p>${L.title}</p>${up?`<p style="font-size:20px">مستوى جديد: ${level().name}</p>`:''}<div class="stats"><div class="stat">⭐ +${xpGain+bonus} XP</div><div class="stat">🔥 ${S.streak}</div><div class="stat">${heartsTxt()}</div></div><div class="foot"><button class="go" onclick="home()">رجوع للخريطة</button></div></div>`;
 }
+
+
+/* ---------- محرك الألعاب (canvas) ---------- */
+const GAME={keys:{},frames:0,r:0,c:0,t:[],minX:1e9,maxX:-1e9,minY:1e9,maxY:-1e9,kc:0,timer:null,fn:null,
+ ctx(){const c=document.getElementById('cv');return c?c.getContext('2d'):null},
+ resetStats(){this.frames=0;this.r=0;this.c=0;this.t=[];this.minX=1e9;this.maxX=-1e9;this.minY=1e9;this.maxY=-1e9;this.kc=0},
+ stop(){if(this.timer){clearInterval(this.timer);this.timer=null}if(this.fn){try{this.fn.destroy()}catch(e){}this.fn=null}},
+ track(x,y){if(x<this.minX)this.minX=x;if(x>this.maxX)this.maxX=x;if(y<this.minY)this.minY=y;if(y>this.maxY)this.maxY=y},
+ stats(){return `\n[game frames=${this.frames} rects=${this.r} circles=${this.c} dx=${Math.round(Math.max(0,this.maxX-this.minX))} dy=${Math.round(Math.max(0,this.maxY-this.minY))} keys=${this.kc} text=${this.t.join('|')}]`},
+ err(e){const out=document.getElementById('out');if(!out)return;const m=String(e.message||e).split('\n').filter(x=>x.trim());const last=m[m.length-1]||'';const kind=(last.match(/^(\w+Error)/)||[])[1];out.className='out err';out.innerHTML=(kind&&ERR[kind]?`<div class="errhelp">❗ ${ERR[kind]}</div>`:'')+esc(last);ranOk=false},
+ mod:{W:300,H:300,
+  clear(c){const x=GAME.ctx();GAME.r=0;GAME.c=0;GAME.t=[];if(!x)return;x.fillStyle=c||'white';x.fillRect(0,0,300,300)},
+  rect(a,b,w,h,c){const x=GAME.ctx();GAME.r++;GAME.track(a,b);if(!x)return;x.fillStyle=c||'black';x.fillRect(a,b,w,h)},
+  circle(a,b,r,c){const x=GAME.ctx();GAME.c++;GAME.track(a,b);if(!x)return;x.fillStyle=c||'black';x.beginPath();x.arc(a,b,Math.max(0,r),0,6.2832);x.fill()},
+  text(s,a,b,c,z){const x=GAME.ctx();GAME.t.push(String(s));if(!x)return;x.fillStyle=c||'black';x.font='bold '+(z||20)+'px Tahoma,Arial,sans-serif';x.textBaseline='top';x.fillText(String(s),a,b)},
+  key(n){GAME.kc++;return !!GAME.keys[n]},
+  stop(){GAME.stop()},
+  run(fn){GAME.stop();const f=fn.copy();GAME.fn=f;GAME.timer=setInterval(()=>{try{f();GAME.frames++}catch(e){GAME.stop();GAME.err(e)}},33)}}};
+(function(){const map={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',' ':'space'};
+ const h=v=>e=>{const k=map[e.key];if(!k||(e.target&&/TEXTAREA|INPUT/.test(e.target.tagName)))return;GAME.keys[k]=v;if(GAME.timer)e.preventDefault()};
+ document.addEventListener('keydown',h(true));document.addEventListener('keyup',h(false))})();
+function gameUI(){const out=document.getElementById('out');if(!out)return;
+ out.insertAdjacentHTML('beforebegin',`<div class="gwrap"><canvas id="cv" width="300" height="300"></canvas><div class="dpad"><button data-k="left">◀</button><button data-k="up">▲</button><button data-k="down">▼</button><button data-k="right">▶</button><button data-k="space">●</button></div></div>`);
+ const x=GAME.ctx();x.fillStyle='#f1f5f9';x.fillRect(0,0,300,300);x.fillStyle='#94a3b8';x.font='18px Tahoma,Arial';x.textAlign='center';x.fillText('🎮',150,140);x.textAlign='start';
+ document.querySelectorAll('.dpad button').forEach(b=>{const k=b.dataset.k;const on=e=>{e.preventDefault();GAME.keys[k]=true;b.classList.add('on')},off=()=>{GAME.keys[k]=false;b.classList.remove('on')};b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off))})}
 
 /* ---------- تشغيل بايثون (Pyodide) ---------- */
 let pyP=null;
@@ -461,9 +594,10 @@ async function runCode(){
   const ask=window.__inputs;
   py.setStdin({stdin:()=>{if(ask&&ask.length)return ask.shift();const r=window.prompt('اكتب إجابتك:');return r===null?'':r}});
   const code=$('#ed').value;
+  GAME.stop();GAME.resetStats();try{py.registerJsModule('game',GAME.mod)}catch(e){}
   try{
     await py.runPythonAsync(code);
-    out.className='out';out.textContent=buf||'(البرنامج اشتغل ومطبعش حاجة. استخدم print)';ranOk=true;lastOut=buf;
+    out.className='out';out.textContent=buf||(L.steps[step].game?'🎮 اللعبة شغالة فوق. جرّب الأزرار!':'(البرنامج اشتغل ومطبعش حاجة. استخدم print)');ranOk=true;lastOut=buf;
   }catch(e){
     const m=String(e.message||e).split('\n').filter(x=>x.trim());const last=m[m.length-1];
     const ln=(String(e.message).match(/File "<exec>", line (\d+)/g)||[]).pop();
@@ -474,7 +608,7 @@ async function runCode(){
   }
 }
 /* ---- حفظ التقدم والاستكمال بعد التحديث ---- */
-const _home=home;home=function(){if(S.cur){S.cur.open=false}save();_home();if(window.__noStore&&!document.getElementById('nostore'))app.insertAdjacentHTML('afterbegin','<div id="nostore" style="background:#fff3cd;color:#664d03;padding:10px 14px;font-size:14px;line-height:1.6;border-bottom:1px solid #e0c36a">⚠️ المتصفح ده مش بيحفظ التقدم (يمكن وضع خصوصية أو متصفح داخل تطبيق). افتح الرابط في Chrome عشان التقدم يتحفظ.</div>')};
+const _home=home;home=function(){GAME.stop();if(S.cur){S.cur.open=false}save();_home();if(window.__noStore&&!document.getElementById('nostore'))app.insertAdjacentHTML('afterbegin','<div id="nostore" style="background:#fff3cd;color:#664d03;padding:10px 14px;font-size:14px;line-height:1.6;border-bottom:1px solid #e0c36a">⚠️ المتصفح ده مش بيحفظ التقدم (يمكن وضع خصوصية أو متصفح داخل تطبيق). افتح الرابط في Chrome عشان التقدم يتحفظ.</div>')};
 const _render=render;render=function(){S.cur={id:L.id,step:step,xp:xpGain,open:true};save();_render()};
 startLesson=function(id){const c=S.cur;L=flat.find(l=>l.id===id);const rs=!!(c&&c.id===id&&!S.done[id]&&c.step>0&&c.step<L.steps.length);step=rs?c.step:0;xpGain=rs?(c.xp||0):0;hearts=3;if(L.steps.some(s=>s.t==='run'))loadPy().catch(()=>{});render()};
 const _finish=finish;finish=function(){S.cur=null;_finish()};
